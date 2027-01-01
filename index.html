@@ -1,2170 +1,1452 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Stitch House — Handmade Crosia Studio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --bg: #FCF6F1;
-    --surface: #FFFDFB;
-    --surface-2: #F6ECE4;
-    --ink: #2A1C17;
-    --muted: #725D55;
-    --border: rgba(42, 28, 23, 0.11);
-    --border-strong: rgba(42, 28, 23, 0.22);
-    --terracotta: #C4644B;
-    --terracotta-dark: #A34B34;
-    --rose: #D98A8C;
-    --sage: #6E826A;
-    --honey: #D29B3C;
-    --radius-sm: 12px;
-    --radius-md: 18px;
-    --radius-lg: 26px;
-    --radius-pill: 999px;
-    --shadow-soft: 0 10px 28px rgba(42, 28, 23, 0.06);
-    --shadow-card: 0 16px 38px rgba(42, 28, 23, 0.09);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: radial-gradient(circle at top right, #FFF1EA 0%, var(--bg) 48%, #F8EFE7 100%);
-    color: var(--ink);
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-  h1, h2, h3, h4, .font-serif {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 500;
-    line-height: 1.12;
-  }
-  button, input, select, textarea { font-family: inherit; color: inherit; }
-  button { cursor: pointer; border: none; background: none; }
-  img { display: block; max-width: 100%; }
-  .container { width: min(1240px, 92vw); margin: 0 auto; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handmade Chaos — Wildly creative crafts, tiny details, big charm</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-cream: #fff9f5;
+      --bg-blush: #fdebf0;
+      --bg-mint: #e9f6ef;
+      --bg-lilac: #f3ecff;
+      --card: #ffffff;
+      --ink: #2f2429;
+      --muted: #6f5b64;
+      --accent: #cc4e76;
+      --accent-dark: #a9385c;
+      --mint-btn: #4f8a6d;
+      --line: #eed6df;
+      --shadow: 0 10px 26px rgba(169, 56, 92, 0.08);
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      line-height: 1.5;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(255, 206, 224, 0.55) 0%, transparent 32%),
+        radial-gradient(circle at 88% 14%, rgba(206, 240, 222, 0.6) 0%, transparent 34%),
+        radial-gradient(circle at 82% 86%, rgba(224, 208, 255, 0.5) 0%, transparent 34%),
+        var(--bg-cream);
+      min-height: 100vh;
+    }
+    .top-ribbon {
+      background: linear-gradient(90deg, #f8c7d8, #fae3cf, #d5efe2, #e5d8ff);
+      color: var(--ink);
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 249, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .brand-name { font-size: 1.24rem; font-weight: 800; color: var(--accent-dark); line-height: 1.1; }
+    .brand-tag { font-size: 0.72rem; color: var(--muted); }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-soft {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      font-size: 0.86rem;
+    }
+    .btn-mint {
+      background: var(--mint-btn);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+    }
+    .btn-danger {
+      background: #ffe3e7;
+      color: #9b2638;
+      border: 1px solid #f5bcc4;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+    .icon-btn {
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 7px 12px;
+      font-size: 0.88rem;
+    }
 
-  .topbar {
-    background: var(--ink);
-    color: #FCF6F1;
-    font-size: 0.78rem;
-    letter-spacing: 0.05em;
-    padding: 9px 16px;
-    text-align: center;
-  }
+    /* Side Category Drawer */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(47, 36, 41, 0.35);
+      z-index: 50;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 285px;
+      max-width: 85vw;
+      background: var(--bg-cream);
+      border-right: 1px solid var(--line);
+      padding: 18px 16px;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      z-index: 60;
+      overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .cat-list { display: flex; flex-direction: column; gap: 8px; }
+    .cat-btn {
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+    }
+    .cat-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
 
+    /* Hero & Deals Strip */
+    .container { max-width: 1040px; margin: 20px auto; padding: 0 16px; }
+    .hero {
+      padding: 28px 20px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #fff0f5 0%, #fffaf3 48%, #edf8f2 100%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--accent-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 10px; }
+    .hero h1 span { color: var(--accent); font-style: italic; }
+    .hero p { max-width: 670px; margin: 0 auto 18px; color: var(--muted); font-size: 0.98rem; }
+    .hero-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
-  header.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    backdrop-filter: blur(14px);
-    background: rgba(252, 246, 241, 0.92);
-    border-bottom: 1px solid var(--border);
-  }
-  .header-inner {
-    min-height: 74px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 8px 0;
-  }
-  .header-left { display: flex; align-items: center; gap: 12px; }
-  .hamburger-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    display: grid;
-    place-items: center;
-  }
-  .hamburger-lines { width: 18px; display: grid; gap: 4px; }
-  .hamburger-lines span { display: block; height: 1.8px; background: var(--ink); border-radius: 2px; }
-  .brand-mark { display: flex; flex-direction: column; text-align: left; }
-  .brand-name { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.55rem; font-weight: 600; line-height: 1; }
-  .brand-tag { font-size: 0.66rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+    .deals-box {
+      margin-top: 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .deals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .deal-chip {
+      background: #fff8fb;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #f5e2ea;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--mint-btn));
+      transition: width 0.25s ease;
+    }
 
+    /* Product Grid */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 24px 0 14px;
+    }
+    .section-head h2 { font-size: 1.4rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card-img {
+      height: 155px;
+      background: linear-gradient(135deg, #fdebf0, #eef8f2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+    .cat-tag {
+      font-size: 0.72rem;
+      color: var(--accent-dark);
+      background: var(--bg-blush);
+      padding: 3px 8px;
+      border-radius: 999px;
+      width: fit-content;
+      font-weight: 600;
+    }
+    .card-title { font-size: 1.02rem; font-weight: 700; }
+    .card-desc { font-size: 0.85rem; color: var(--muted); flex: 1; }
+    .variant-select {
+      width: 100%;
+      margin-top: 2px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid #e7c9d5;
+      background: #fffafb;
+      font-size: 0.84rem;
+    }
+    .price { font-size: 1rem; font-weight: 800; color: var(--ink); }
+    .card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
 
-  .desktop-nav { display: none; align-items: center; gap: 20px; }
-  .nav-link { font-size: 0.88rem; font-weight: 500; color: var(--muted); padding: 6px 0; border-bottom: 2px solid transparent; }
-  .nav-link.active, .nav-link:hover { color: var(--ink); border-bottom-color: var(--terracotta); }
+    /* Panels */
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 22px 0;
+      box-shadow: var(--shadow);
+    }
+    .panel.active { display: block; }
+    .panel h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--accent-dark); }
+    label { display: block; font-size: 0.86rem; font-weight: 600; margin-top: 10px; }
+    input, select, textarea {
+      width: 100%;
+      margin-top: 4px;
+      padding: 10px 12px;
+      border: 1px solid #e7c9d5;
+      border-radius: 12px;
+      background: #fffafb;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.88rem;
+      background: #fff9fb;
+      border: 1px solid #f3dce5;
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .check-row input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .ref-preview {
+      margin-top: 10px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      background: #fff8fb;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .ref-preview.show { display: flex; }
+    .ref-preview img {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+    }
+    .bag-thumb {
+      width: 46px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .status-msg { margin-top: 10px; font-weight: 700; color: #2f7252; font-size: 0.9rem; }
+    .note-banner {
+      background: #fff6f9;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
 
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(47, 36, 41, 0.45);
+      z-index: 70;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 22px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+      border: 1px solid var(--line);
+    }
+    .modal-gallery {
+      height: 240px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fdebf0, #edf8f2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .modal-gallery img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
+    .thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+      background: var(--bg-blush);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+    }
+    .thumb.active { border-color: var(--accent); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .mode-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 13px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    font-size: 0.8rem;
-    font-weight: 600;
-  }
-  .mode-toggle.owner-active { background: var(--ink); color: #FCF6F1; border-color: var(--ink); }
-  .mode-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
-  .mode-toggle.owner-active .mode-dot { background: #F6C167; }
+    /* Bag & Reviews */
+    .bag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f4e2e8;
+    }
+    .summary-box {
+      background: #fff9fb;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    .review-card {
+      background: #fff8fb;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .stars { color: #e2953a; font-size: 0.95rem; }
 
-
-  .bag-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 15px;
-    border-radius: var(--radius-pill);
-    background: var(--terracotta);
-    color: #FFFDFB;
-    font-size: 0.84rem;
-    font-weight: 600;
-  }
-  .bag-btn:hover { background: var(--terracotta-dark); }
-  .bag-count {
-    min-width: 20px;
-    height: 20px;
-    padding: 0 6px;
-    border-radius: 999px;
-    background: #FFFDFB;
-    color: var(--terracotta-dark);
-    font-size: 0.74rem;
-    font-weight: 700;
-    display: grid;
-    place-items: center;
-  }
-  @media (min-width: 940px) { .desktop-nav { display: flex; } }
-
-
-  .scrim {
-    position: fixed;
-    inset: 0;
-    background: rgba(28, 18, 14, 0.46);
-    z-index: 60;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.24s ease;
-  }
-.scrim.open { opacity: 1; pointer-events: auto; }
-
-
-  .drawer-nav {
-    position: fixed;
-    top: 0; left: 0; bottom: 0;
-    width: min(350px, 88vw);
-    background: var(--surface);
-    z-index: 70;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transform: translateX(-100%);
-    transition: transform 0.28s ease;
-  }
-  .drawer-nav.open { transform: translateX(0); }
-  .drawer-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-  .close-circle { width: 34px; height: 34px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-size: 1.1rem; }
-  .drawer-links { display: grid; gap: 6px; margin-top: 14px; }
-  .drawer-link-btn {
-    width: 100%;
-    text-align: left;
-    padding: 12px 14px;
-    border-radius: var(--radius-sm);
-    font-size: 0.96rem;
-    display: flex;
-    justify-content: space-between;
-  }
-  .drawer-link-btn.active { background: rgba(196, 100, 75, 0.14); color: var(--terracotta-dark); font-weight: 600; }
-  .drawer-section-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 16px 0 6px 14px; }
-
-
-  .owner-banner { background: #2D1E18; color: #FFFDFB; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
-  .owner-banner-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.85rem; }
-  .owner-pill { background: rgba(246, 193, 103, 0.2); color: #F9D491; padding: 4px 10px; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.74rem; }
-
-
-  main { min-height: 70vh; padding-bottom: 68px; }
-  .page-view { display: none; }
-  .page-view.active { display: block; }
-
-
-  .hero { padding: 34px 0 24px; }
-  .hero-grid { display: grid; gap: 28px; align-items: center; }
-  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 40px; } }
-  .eyebrow {
-    display: inline-block;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-    color: var(--terracotta-dark);
-    background: rgba(196, 100, 75, 0.12);
-    padding: 5px 12px;
-    border-radius: var(--radius-pill);
-    margin-bottom: 12px;
-  }
-.hero h1 { font-size: clamp(2.45rem, 5vw, 4.15rem); margin-bottom: 14px; }
-  .hero h1 em { font-style: italic; color: var(--terracotta); }
-  .hero-copy { font-size: 1rem; color: var(--muted); max-width: 55ch; margin-bottom: 22px; }
-  .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
-
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 12px 22px;
-    border-radius: var(--radius-pill);
-    background: var(--terracotta);
-    color: #FFFDFB;
-    font-weight: 600;
-    font-size: 0.9rem;
-  }
-  .btn-primary:hover { background: var(--terracotta-dark); }
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 11px 20px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    color: var(--ink);
-    font-weight: 600;
-    font-size: 0.9rem;
-  }
-  .btn-secondary:hover { background: var(--surface-2); }
-  .btn-sm { padding: 8px 14px; font-size: 0.82rem; }
-
-
-  .hero-stats { display: flex; flex-wrap: wrap; gap: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
-  .stat-item strong { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.65rem; }
-  .stat-item span { font-size: 0.8rem; color: var(--muted); }
-
-
-  .hero-visual {
-    position: relative;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    background: var(--surface-2);
-    box-shadow: var(--shadow-card);
-    aspect-ratio: 4 / 4.15;
-    border: 1px solid var(--border);
-  }
- .hero-visual img { width: 100%; height: 100%; object-fit: cover; }
-  .hero-floating-card {
-    position: absolute;
-    left: 16px; right: 16px; bottom: 16px;
-    background: rgba(255, 253, 251, 0.96);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 13px 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-
-  .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin: 40px 0 20px; }
-  .section-head h2 { font-size: clamp(1.9rem, 3.5vw, 2.75rem); }
-  .section-head p { color: var(--muted); max-width: 48ch; font-size: 0.92rem; }
-
-
-  .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
-  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { padding: 8px 15px; border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--surface); font-size: 0.83rem; font-weight: 500; color: var(--muted); }
-  .chip.active { background: var(--ink); color: #FFFDFB; border-color: var(--ink); }
-  .search-input { padding: 9px 15px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--surface); font-size: 0.86rem; min-width: 220px; }
-
-
-  .product-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 22px; }
-  @media (min-width: 620px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 980px) { .product-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
-
-
-  .product-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: var(--shadow-soft);
-  }
-  .product-media { position: relative; aspect-ratio: 4 / 3.4; background: var(--surface-2); overflow: hidden; cursor: pointer; }
-  .product-media img { width: 100%; height: 100%; object-fit: cover; }
-  .photo-count-badge {
-    position: absolute; left: 10px; bottom: 10px;
-    background: rgba(42, 28, 23, 0.8);
-    color: #FFFDFB;
-    padding: 4px 10px;
-    border-radius: var(--radius-pill);
-    font-size: 0.72rem;
-    font-weight: 600;
-  }
-  .stock-badge { position: absolute; top: 10px; right: 10px; padding: 5px 10px; border-radius: var(--radius-pill); font-size: 0.72rem; font-weight: 700; }
-  .stock-in { background: #E7F2E4; color: #2E5A27; }
-  .stock-low { background: #FDF0D5; color: #8A5A00; }
-  .stock-out { background: #FDE4E1; color: #8E2922; }
-
-
-  .product-body { padding: 18px; display: flex; flex-direction: column; flex: 1; gap: 9px; }
-  .product-meta-top { display: flex; justify-content: space-between; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
-  .product-title { font-size: 1.5rem; }
-  .product-desc { font-size: 0.88rem; color: var(--muted); }
-  .swatch-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-  .swatch-dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(42, 28, 23, 0.25); }
-  .swatch-names { font-size: 0.76rem; color: var(--muted); }
-
-
-  .product-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .price-tag { font-size: 1.08rem; font-weight: 700; }
-  .price-tag small { display: block; font-size: 0.72rem; font-weight: 500; color: var(--muted); }
-  .card-actions { display: flex; gap: 7px; }
-
-
-  .owner-card-panel {
-    margin-top: 8px;
-    padding: 11px;
-    border-radius: var(--radius-sm);
-    background: #FFF4E4;
-    border: 1px dashed #C9943A;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 0.8rem;
-  }
-  .owner-select { padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border-strong); background: #FFFDFB; font-size: 0.8rem; font-weight: 600; }
-
-
-  .story-banner {
-    margin-top: 44px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: clamp(22px, 4vw, 40px);
-    display: grid;
-    gap: 26px;
-    align-items: center;
-  }
-@media (min-width: 860px) { .story-banner { grid-template-columns: 1fr 1fr; } }
-  .story-banner img { border-radius: var(--radius-md); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
-
-
-  .info-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 20px; }
-  .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; }
-  .info-card h3 { font-size: 1.5rem; margin-bottom: 8px; }
-  .info-card p { font-size: 0.9rem; color: var(--muted); }
-
-
-  .studio-layout { display: grid; gap: 24px; margin-top: 18px; }
-  @media (min-width: 920px) { .studio-layout { grid-template-columns: 0.95fr 1.05fr; align-items: start; } }
-  .preview-stage { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-soft); }
-  .woven-canvas {
-    border-radius: var(--radius-md);
-    padding: 24px;
-    min-height: 290px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border: 1px solid rgba(42, 28, 23, 0.12);
-  }
-  .custom-form-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; display: grid; gap: 18px; }
-  .field-label { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
-  .option-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 9px; }
-  .option-tile { padding: 11px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); text-align: left; }
-  .option-tile.selected { border-color: var(--terracotta); background: rgba(196, 100, 75, 0.1); box-shadow: inset 0 0 0 1px var(--terracotta); }
-  .option-tile strong { display: block; font-size: 0.86rem; }
-  .option-tile span { font-size: 0.76rem; color: var(--muted); }
-  .color-choices { display: flex; flex-wrap: wrap; gap: 8px; }
-  .color-chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: var(--radius-pill); border: 1px solid var(--border); background: var(--bg); font-size: 0.82rem; }
-  .color-chip.selected { border-color: var(--ink); background: var(--surface-2); font-weight: 700; }
-  .color-chip .dot { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.2); }
-  .text-input, .textarea-input, .select-input { width: 100%; padding: 10px 13px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg); font-size: 0.9rem; }
-
-
-  .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 18px; }
-  .review-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px; display: grid; gap: 8px; }
-  .stars { color: var(--honey); font-size: 0.95rem; letter-spacing: 2px; }
-
-
-  .bag-drawer {
-    position: fixed;
-    top: 0; right: 0; bottom: 0;
-    width: min(420px, 94vw);
-    background: var(--surface);
-    z-index: 80;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    transform: translateX(100%);
-    transition: transform 0.28s ease;
-  }
-  .bag-drawer.open { transform: translateX(0); }
-  .bag-items { flex: 1; overflow-y: auto; margin: 14px 0; display: grid; gap: 10px; align-content: start; }
-  .bag-item { border: 1px solid var(--border); background: var(--bg); border-radius: var(--radius-sm); padding: 12px; display: grid; gap: 6px; }
-  .bag-item-top { display: flex; justify-content: space-between; gap: 10px; }
-  .qty-stepper { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: var(--surface); }
-  .qty-stepper button { width: 26px; height: 26px; font-weight: 700; }
-  .qty-stepper span { padding: 0 8px; font-size: 0.84rem; font-weight: 600; }
-
-
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(28, 18, 14, 0.56);
-    z-index: 90;
-    display: none;
-    place-items: center;
-    padding: 16px;
-    overflow-y: auto;
-  }
-  .modal-backdrop.open { display: grid; }
-  .modal-card { width: min(760px, 100%); max-height: 90vh; overflow-y: auto; background: var(--surface); border-radius: var(--radius-lg); padding: 22px; position: relative; }
-  .modal-grid { display: grid; gap: 20px; }
-  @media (min-width: 680px) { .modal-grid { grid-template-columns: 1fr 1fr; } }
-
-
-  .gallery-main { aspect-ratio: 1 / 1; border-radius: var(--radius-md); overflow: hidden; background: var(--surface-2); margin-bottom: 10px; }
-  .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
-  .thumb-strip { display: flex; gap: 8px; overflow-x: auto; }
-  .thumb-btn { width: 56px; height: 56px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; flex-shrink: 0; opacity: 0.65; }
-  .thumb-btn.active { border-color: var(--terracotta); opacity: 1; }
-  .thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
-
-
-  .photo-upload-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .upload-thumb-item { position: relative; width: 70px; height: 70px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-strong); }
-  .upload-thumb-item img { width: 100%; height: 100%; object-fit: cover; }
-  .remove-photo-btn { position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: rgba(42, 28, 23, 0.85); color: #FFFDFB; font-size: 0.72rem; display: grid; place-items: center; }
-
-
-  .toast {
-    position: fixed;
-    bottom: 20px;
-     left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: var(--ink);
-    color: #FFFDFB;
-    padding: 10px 18px;
-    border-radius: var(--radius-pill);
-    font-size: 0.85rem;
-    z-index: 110;
-    opacity: 0;
-    transition: all 0.25s ease;
-  }
-  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
-
-  footer.site-footer { border-top: 1px solid var(--border); background: var(--surface); padding: 32px 0; font-size: 0.88rem; color: var(--muted); }
-  .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
-</style>
+    footer {
+      text-align: center;
+      padding: 26px 16px;
+      margin-top: 32px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
 </head>
 <body>
-  <div class="topbar">The Stitch House &bull; Handmade Crosia Studio &bull; Made to order in PKR</div>
+  <div class="top-ribbon">Handmade Chaos &bull; Free Delivery Rs. 3,000+ &bull; Free Delivery + Free Gift Rs. 5,000+</div>
 
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="header-left">
-        <button class="hamburger-btn" id="openMenuBtn" aria-label="Open navigation menu">
-          <span class="hamburger-lines"><span></span><span></span><span></span></span>
-        </button>
-        <button class="brand-mark" onclick="navigateTo('home')">
-          <span class="brand-name">The Stitch House</span>
-          <span class="brand-tag">Handmade Crosia Studio</span>
-        </button>
+  <header>
+    <div class="header-left">
+      <button class="icon-btn" id="openDrawerBtn">&#9776; Categories</button>
+      <div>
+        <div class="brand-name">Handmade Chaos</div>
+        <div class="brand-tag">Wildly creative crafts, tiny details, big charm</div>
       </div>
-
-
-      <nav class="desktop-nav">
-        <button class="nav-link active" data-route="home" onclick="navigateTo('home')">Home</button>
-        <button class="nav-link" data-route="shop" onclick="navigateTo('shop')">All Things</button>
-        <button class="nav-link" data-route="customize" onclick="navigateTo('customize')">Custom Studio</button>
-        <button class="nav-link" data-route="materials" onclick="navigateTo('materials')">Quality &amp; Materials</button>
-        <button class="nav-link" data-route="reviews" onclick="navigateTo('reviews')">Reviews</button>
-        <button class="nav-link" data-route="contact" onclick="navigateTo('contact')">Contact</button>
-      </nav>
-
-
-      <div class="header-actions">
-        <button class="mode-toggle" id="modeToggleBtn" onclick="toggleStoreMode()">
-          <span class="mode-dot"></span>
-          <span id="modeLabel">Customer View</span>
-        </button>
-        <button class="bag-btn" onclick="openBag()">
-          <span>Bag</span>
-          <span class="bag-count" id="bagCount">0</span>
-        </button>
-      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn-soft" id="toggleEditBtn">Edit Studio</button>
+      <button class="btn-primary" id="toggleBagBtn">Bag (<span id="bagCount">0</span>)</button>
     </div>
   </header>
 
-
-  <div class="scrim" id="scrim" onclick="closeAllDrawers()"></div>
-
-
-  <aside class="drawer-nav" id="drawerNav" aria-label="Site Menu">
-    <div>
-      <div class="drawer-top">
-        <div>
-          <div class="brand-name">The Stitch House</div>
-          <div class="brand-tag">Crosia Studio Menu</div>
-        </div>
-        <button class="close-circle" onclick="closeAllDrawers()" aria-label="Close menu">&times;</button>
-      </div>
-
-
-      <div class="drawer-links">
-        <button class="drawer-link-btn active" data-route="home" onclick="navigateTo('home'); closeAllDrawers()">Home <span>&rarr;</span></button>
-        <button class="drawer-link-btn" data-route="shop" onclick="navigateTo('shop'); closeAllDrawers()">All Things <span>&rarr;</span></button>
-        <button class="drawer-link-btn" data-route="customize" onclick="navigateTo('customize'); closeAllDrawers()">Custom Studio <span>&rarr;</span></button>
-        <button class="drawer-link-btn" data-route="materials" onclick="navigateTo('materials'); closeAllDrawers()">Quality &amp; Materials <span>&rarr;</span></button>
-        <button class="drawer-link-btn" data-route="reviews" onclick="navigateTo('reviews'); closeAllDrawers()">Reviews <span>&rarr;</span></button>
-        <button class="drawer-link-btn" data-route="contact" onclick="navigateTo('contact'); closeAllDrawers()">Contact <span>&rarr;</span></button>
-      </div>
-
-
-      <div class="drawer-section-label">Shop by Category</div>
-      <div class="drawer-links" id="drawerCategoryLinks"></div>
+  <!-- Side Category Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="categoryDrawer">
+    <div class="drawer-head">
+      <strong style="color: var(--accent-dark); font-size: 1.1rem;">Craft Categories</strong>
+      <button class="icon-btn" id="closeDrawerBtn">&times;</button>
     </div>
-
-
-    <div style="border-top: 1px solid var(--border); padding-top: 14px; display: grid; gap: 8px;">
-      <button class="btn-secondary btn-sm" onclick="toggleStoreMode(); closeAllDrawers()">Switch Customer / Owner View</button>
-      <button class="btn-primary btn-sm" onclick="closeAllDrawers(); openBag()">Open Shopping Bag</button>
-    </div>
+    <div class="cat-list" id="categoryList"></div>
   </aside>
 
-
-  <div class="owner-banner" id="ownerBanner" style="display: none;">
-    <div class="container owner-banner-inner">
-      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-        <span class="owner-pill">OWNER STUDIO MODE</span>
-        <span>Add new crochet pieces, update PKR prices, edit colours &amp; upload photos anytime.</span>
-      </div>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button class="btn-primary btn-sm" onclick="openItemEditor(null)">+ Add New Item</button>
-        <button class="btn-secondary btn-sm" onclick="resetCatalogToDefault()">Reset Default Items</button>
-      </div>
-    </div>
-  </div>
-
-
   <main class="container">
-  <section class="page-view active" id="view-home">
-      <div class="hero">
-        <div class="hero-grid">
-          <div>
-            <span class="eyebrow">Slow-Stitched Crosia &bull; PKR Pricing</span>
-            <h1>Soft loops made by hand, <em>full of warmth</em>.</h1>
-            <p class="hero-copy">
-              Welcome to The Stitch House — a cozy handmade crosia studio crafted for everyday totes, airy cardigans, flower bouquets, plushies, coasters, keychains, and thoughtful custom gifts.
-            </p>
-            <div class="hero-cta-row">
-              <button class="btn-primary" onclick="navigateTo('shop')">Explore All Things</button>
-              <button class="btn-secondary" onclick="navigateTo('customize')">Open Custom Studio</button>
-            </div>
-            <div class="hero-stats">
-              <div class="stat-item"><strong id="statItemCount">16</strong><span>Crochet Pieces</span></div>
-              <div class="stat-item"><strong>100%</strong><span>Hand-Crocheted</span></div>
-              <div class="stat-item"><strong>PKR</strong><span>Made-to-Order</span></div>
-            </div>
-          </div>
-
-
-          <div class="hero-visual">
-            <img id="heroFeaturedImg" src="" alt="Handmade crosia creations at The Stitch House" />
-            <div class="hero-floating-card">
-              <div>
-                <strong id="heroFeaturedTitle" style="font-size: 0.94rem; display: block;">Daisy Granny Tote</strong>
-                <span id="heroFeaturedPrice" style="font-size: 0.82rem; color: var(--muted);">Rs. 2,850</span>
-              </div>
-              <button class="btn-primary btn-sm" id="heroFeaturedBtn">View Piece</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-
-      <div class="section-head">
-        <div>
-          <h2>Featured Crosia Pieces</h2>
-          <p>Tap any piece to inspect yarn colours, photos, and PKR pricing, or switch to Owner View to customize everything.</p>
-        </div>
-        <button class="btn-secondary btn-sm" onclick="navigateTo('shop')">View All Items &rarr;</button>
-      </div>
-      <div class="product-grid" id="featuredGrid"></div>
-
-
-      <div class="story-banner">
-        <img id="storyImg" src="" alt="Close-up of handmade crochet stitches and cotton yarn" />
-        <div>
-          <span class="eyebrow">Our Craft &amp; Custom Care</span>
-          <h2 style="font-size: clamp(1.85rem, 3.2vw, 2.5rem); margin-bottom: 12px;">Every stitch shaped with patience &amp; love</h2>
-          <p style="color: var(--muted); margin-bottom: 18px;">
-            Whether you want a pastel flower bouquet, a granny-square bag, a baby blanket, or a custom colour palette made to order, every item is stitched carefully and priced in PKR.
-          </p>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-            <button class="btn-primary btn-sm" onclick="navigateTo('customize')">Design Custom Piece</button>
-            <button class="btn-secondary btn-sm" onclick="navigateTo('materials')">Yarn &amp; Care Guide</button>
-          </div>
-        </div>
+    <section class="hero">
+      <div class="pill">MULTI-CRAFT STUDIO &bull; PKR PRICING</div>
+      <h1>Creative makes full of sparkle, <span>loops &amp; chaos.</span></h1>
+      <p>Study bundles, signature theme bundles, friend pairs, seasonal mini themes, beadwork, crochet, pipe cleaner crafts, custom gift boxes, reference photo requests, and loyalty perks.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" id="shopNowBtn">Explore Crafts &amp; Bundles</button>
+        <button class="btn-mint" id="openCustomBtn">Custom Gift Box Studio</button>
+        <button class="btn-soft" id="openReviewsBtn">Reviews</button>
       </div>
     </section>
 
-
-    <section class="page-view" id="view-shop">
-      <div class="section-head">
-        <div>
-             <h2>All Crosia Things</h2>
-          <p>Browse bags, wearables, bouquets, plushies, home decor, accessories, and baby &amp; gift pieces.</p>
-        </div>
-        <button class="btn-primary btn-sm" id="shopAddBtn" style="display: none;" onclick="openItemEditor(null)">+ Add New Item</button>
+    <!-- Deals & Rewards Tracker -->
+    <section class="deals-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <strong style="color: var(--accent-dark);">Deals &amp; Chaos Perks Tracker</strong>
+        <span id="dealStatusText" style="font-size: 0.85rem; font-weight: 700; color: var(--mint-btn);">Add items to unlock free delivery &amp; gifts</span>
       </div>
-
-
-      <div class="filter-bar">
-        <div class="chip-row" id="categoryChips"></div>
-        <input type="search" class="search-input" id="searchInput" placeholder="Search tote, cardigan, bouquet..." oninput="renderShopGrid()" />
+      <div class="progress-bar">
+        <div class="progress-fill" id="dealProgressFill"></div>
       </div>
-
-
-      <div class="product-grid" id="shopGrid"></div>
-    </section>
-
-
-    <section class="page-view" id="view-customize">
-      <div class="section-head">
-        <div>
-          <h2>Custom Crosia Studio</h2>
-          <p>Pick your crochet style, size, yarn, colour palette, and stitch pattern with live PKR pricing and instant bag add.</p>
-        </div>
-      </div>
-
-
-      <div class="studio-layout">
-        <div class="preview-stage">
-          <div class="woven-canvas" id="wovenCanvas">
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <span class="stock-badge stock-in" id="previewPatternBadge">Granny Square</span>
-              <span style="font-size: 0.78rem; font-weight: 700; opacity: 0.78;" id="previewYarnLabel">Soft Cotton</span>
-            </div>
-
-
-            <div style="text-align: center; padding: 18px 8px;">
-              <div class="font-serif" style="font-size: 2.1rem;" id="previewTitle">Custom Crosia Piece</div>
-              <p style="font-size: 0.9rem; opacity: 0.85; margin-top: 6px;" id="previewDetails">Medium &bull; Terracotta + Cream</p>
-              <p style="font-size: 0.84rem; font-style: italic; margin-top: 10px; opacity: 0.82;" id="previewNoteDisplay">“Hand-stitched just for you.”</p>
-            </div>
-
-
-            <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-top: 1px solid rgba(42,28,23,0.12); padding-top: 12px;">
-              <div>
-                <small style="display: block; font-size: 0.72rem; opacity: 0.75;">Estimated Total</small>
-                <strong style="font-size: 1.35rem;" id="customTotalPkr">Rs. 3,100</strong>
-              </div>
-              <button class="btn-primary btn-sm" onclick="addCustomPieceToBag()">Add Custom Piece to Bag</button>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="custom-form-card">
-          <div>
-            <label class="field-label">1. Crochet Style</label>
-            <div class="option-grid" id="customStyleGrid"></div>
-          </div>
-
-
-          <div>
-            <label class="field-label">2. Size</label>
-            <div class="option-grid" id="customSizeGrid"></div>
-          </div>
-
-
-          <div>
-            <label class="field-label">3. Yarn Quality</label>
-            <div class="option-grid" id="customYarnGrid"></div>
-          </div>
-
-
-          <div>
-            <label class="field-label">4. Main &amp; Accent Colours</label>
-            <div class="color-choices" id="customColorGrid"></div>
-          </div>
-
-
-          <div>
-            <label class="field-label">5. Stitch / Pattern</label>
-            <div class="option-grid" id="customPatternGrid"></div>
-          </div>
-
-
-          <div>
-            <label class="field-label" for="customNoteInput">6. Personal Note or Reference</label>
-            <textarea id="customNoteInput" class="textarea-input" rows="2" placeholder="e.g. Soft rose border, gift tag reading 'For Ayesha', or pearl strap..." oninput="updateCustomPreview()"></textarea>
-          </div>
-        </div>
+      <div class="deals-grid">
+        <div class="deal-chip"><strong>Rs. 3,000+ Deal:</strong> Free Standard Delivery unlocked automatically.</div>
+        <div class="deal-chip"><strong>Rs. 5,000+ Deal:</strong> Free Delivery + Free Handmade Mini Gift included.</div>
+        <div class="deal-chip"><strong>Loyalty Card Perk:</strong> Collect handmade loyalty stamps on orders for future thank-you treats.</div>
       </div>
     </section>
 
+    <div class="section-head" id="shopSection">
+      <h2 id="activeCategoryTitle">All Handmade Crafts</h2>
+      <button class="btn-soft" id="openDrawerBtn2">Filter by Category</button>
+    </div>
+    <div class="grid" id="productGrid"></div>
 
-    <section class="page-view" id="view-materials">
-      <div class="section-head">
-        <div>
-          <h2>Quality, Yarn &amp; Care Guide</h2>
-          <p>Thoughtful fibres chosen for durability, softness, and rich colour depth.</p>
+    <!-- Custom Multi-Craft Gift Box Builder Panel -->
+    <section class="panel" id="customPanel">
+      <h3>Custom Gift Box Studio</h3>
+      <p style="font-size: 0.9rem; color: var(--muted);">Box ka size, kiske liye hai, aur kis occasion/function ke liye chahiye select karein—aur phir ek hi gift box mein alag-alag categories ki cheezein mix karein.</p>
+      <form id="customForm">
+        <div class="form-row">
+          <div>
+            <label for="giftBoxSize">Gift Box Size</label>
+            <select id="giftBoxSize">
+              <option value="Small Gift Box|400">Small Gift Box (+Rs. 400)</option>
+              <option value="Medium Gift Box|650">Medium Gift Box (+Rs. 650)</option>
+              <option value="Large Gift Box|950">Large Gift Box (+Rs. 950)</option>
+            </select>
+          </div>
+          <div>
+            <label for="giftRecipient">Who Is It For?</label>
+            <select id="giftRecipient">
+              <option value="For Her">For Her</option>
+              <option value="For Him">For Him</option>
+              <option value="Neutral / Anyone">Neutral / Anyone</option>
+            </select>
+          </div>
+          <div>
+            <label for="giftOccasion">Occasion / Function</label>
+            <select id="giftOccasion">
+              <option value="Birthday">Birthday</option>
+              <option value="Function / Party">Function / Party</option>
+              <option value="Eid / Festive">Eid / Festive</option>
+              <option value="Thank You / Appreciation">Thank You / Appreciation</option>
+              <option value="Just Because">Just Because</option>
+            </select>
+          </div>
         </div>
+
+        <div class="form-row">
+          <div>
+            <label for="customType">Box Style / Craft Focus</label>
+            <select id="customType">
+              <option value="Mixed Multi-Craft Gift Box">Mixed Multi-Craft Gift Box</option>
+              <option value="Beadwork & Accessories Box">Beadwork &amp; Accessories Box</option>
+              <option value="Crochet & Floral Gift Box">Crochet &amp; Floral Gift Box</option>
+              <option value="Custom Gajra & Craft Set">Custom Gajra &amp; Craft Set</option>
+            </select>
+          </div>
+          <div>
+            <label for="customColors">Colours &amp; Vibe</label>
+            <input id="customColors" type="text" placeholder="e.g., Pastel pink, crystal clear &amp; mint" required />
+          </div>
+        </div>
+
+        <label>Pick Items From Different Categories For This Gift Box (Manage in Edit Studio)</label>
+        <div id="giftAddonsList"></div>
+
+        <label for="customRefPhoto">Reference Picture (Optional — upload design/gajra/style photo)</label>
+        <input id="customRefPhoto" type="file" accept="image/*" />
+        <div class="ref-preview" id="customRefPreview">
+          <img id="customRefImg" alt="Reference preview" />
+          <div>
+            <strong id="customRefName" style="font-size: 0.88rem;">Reference photo ready</strong>
+            <div style="font-size: 0.8rem; color: var(--muted);">Will be attached to this custom gift box in your bag &amp; order summary.</div>
+            <button type="button" class="btn-danger" id="clearRefPhotoBtn" style="margin-top: 6px;">Remove Photo</button>
+          </div>
+        </div>
+
+        <label for="customWrapOption">Gift Wrap vs. Normal Delivery</label>
+        <select id="customWrapOption">
+          <option value="normal|0">Normal Order (No extra wrap fee — standard delivery only)</option>
+          <option value="wrap|250">Gift Wrap Option (+Rs. 250 — special handmade gift wrap &amp; ribbon)</option>
+        </select>
+
+        <label for="customNote">Custom Gift Note (Apni marzi ka message)</label>
+        <textarea id="customNote" rows="2" placeholder="Write the note you want placed inside the gift..."></textarea>
+
+        <label for="customNotes">Extra Design / Size / Function Notes</label>
+        <textarea id="customNotes" rows="2" placeholder="Any extra details, size, function notes, or preferences..."></textarea>
+
+        <div class="summary-box" id="customLivePrice">Estimated Custom Gift Box Total: Rs. 400</div>
+
+        <div style="margin-top: 12px;">
+          <button class="btn-mint" type="submit">Add Custom Gift Box to Bag</button>
+        </div>
+      </form>
+      <p class="status-msg" id="customMsg"></p>
+    </section>
+
+    <!-- Edit Studio (Post-Publish Add/Edit/Price/Description/Variants/Gift Items/Photos) -->
+    <section class="panel" id="editPanel">
+      <h3>Edit Studio (Add / Update Crafts, Bundles &amp; Gift Box Items)</h3>
+      <p style="font-size: 0.88rem; color: var(--muted);">Launch ke baad bhi yahan se naye crafts ya bundles, prices, descriptions, types/variants, multiple photos, aur custom gift box ke items add/edit kar sakti hain.</p>
+      <form id="editForm">
+        <input type="hidden" id="editId" />
+        <div class="form-row">
+          <div>
+            <label for="editName">Craft / Bundle Name</label>
+            <input id="editName" type="text" placeholder="e.g., Cozy Study Desk Bundle" required />
+          </div>
+          <div>
+            <label for="editCategory">Category</label>
+            <select id="editCategory"></select>
+          </div>
+          <div>
+            <label for="editPrice">Base Price (PKR)</label>
+            <input id="editPrice" type="number" min="1" placeholder="e.g., 1650" required />
+          </div>
+        </div>
+        <label for="editVariants">Types / Variants (comma separated — e.g., Small, Medium, Large or Pastel, Berry)</label>
+        <input id="editVariants" type="text" placeholder="Standard, Gift Edition, Pastel Mix" />
+        <label for="editDesc">Description</label>
+        <textarea id="editDesc" rows="2" placeholder="Handmade creative detail, bundle items, or vibe..."></textarea>
+        <label for="editPhotoUrls">Photo URLs (comma separated)</label>
+        <input id="editPhotoUrls" type="text" placeholder="https://example.com/pic1.jpg, https://example.com/pic2.jpg" />
+        <label for="editPhotoFiles">Or Upload Multiple Photos from Device</label>
+        <input id="editPhotoFiles" type="file" accept="image/*" multiple />
+        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-primary" type="submit" id="saveProductBtn">Save Item</button>
+          <button class="btn-soft" type="button" id="cancelEditBtn">Clear Form</button>
+        </div>
+      </form>
+      <p class="status-msg" id="editMsg"></p>
+
+      <!-- Manage Custom Gift Box Items Across Categories -->
+      <div style="margin-top: 20px; border-top: 1px dashed var(--line); padding-top: 14px;">
+        <strong>Custom Gift Box Items Across Categories (Add / Remove):</strong>
+        <form id="addonForm" class="form-row" style="margin-top: 6px;">
+          <div>
+            <label for="addonCategory">Item Category</label>
+            <select id="addonCategory">
+              <option value="Beadwork">Beadwork</option>
+              <option value="Crochet">Crochet</option>
+              <option value="Pipe Cleaner">Pipe Cleaner</option>
+              <option value="Charms & Extras">Charms &amp; Extras</option>
+            </select>
+          </div>
+          <div>
+            <label for="addonName">Gift Item Name</label>
+            <input id="addonName" type="text" placeholder="e.g., Mini Beaded Pouch" required />
+          </div>
+          <div>
+            <label for="addonPrice">Item Price (PKR)</label>
+            <input id="addonPrice" type="number" min="0" placeholder="e.g., 750" required />
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button class="btn-mint" type="submit">Add Box Item</button>
+          </div>
+        </form>
+        <div id="manageAddonsList" style="margin-top: 8px;"></div>
       </div>
-      <div class="info-grid-3">
-        <div class="info-card">
-          <h3>Combed Cotton Yarn</h3>
-          <p>Breathable, crisp stitch definition, and gentle structure—ideal for market totes, coasters, table runners, and summer tops.</p>
-        </div>
-        <div class="info-card">
-          <h3>Milk Cotton &amp; Plush</h3>
-          <p>Cozy, cloud-soft fibres for flower bouquets, amigurumi plushies, baby booties, scrunchies, and winter wearables.</p>
-        </div>
-        <div class="info-card">
-          <h3>Gentle Wash Care</h3>
-          <p>Hand-wash gently in cool water with mild soap, press out water in a towel without wringing, and dry flat away from direct heat.</p>
-        </div>
+
+      <div style="margin-top: 18px;">
+        <strong>Saved Crafts &amp; Bundles List:</strong>
+        <div id="manageList" style="margin-top: 8px;"></div>
       </div>
     </section>
 
+    <!-- Bag & Delivery / Payment Panel -->
+    <section class="panel" id="bagPanel">
+      <h3>Your Handmade Chaos Bag &amp; Delivery Details</h3>
+      <div id="bagItems"></div>
 
-    <section class="page-view" id="view-reviews">
-      <div class="section-head">
+      <div class="form-row" style="margin-top: 12px;">
         <div>
-          <h2>Studio Notes &amp; Reviews</h2>
-          <p>Feedback from happy customers and gift orders across The Stitch House.</p>
+          <label for="deliverySpeed">Delivery Speed</label>
+          <select id="deliverySpeed">
+            <option value="standard|7 Days|250">Standard Delivery (7 Days — Rs. 250, Free at Rs. 3,000+)</option>
+            <option value="express|3 Days|550">Express Delivery (3 Days — +Rs. 550 extra charge)</option>
+          </select>
+        </div>
+        <div>
+          <label for="cityZone">Delivery City / Area</label>
+          <select id="cityZone">
+            <option value="karachi">Karachi (Cash on Delivery &amp; Online Payment both available)</option>
+            <option value="outside">Outside Karachi (Online Payment only)</option>
+          </select>
         </div>
       </div>
-      <div class="review-grid" id="reviewsGrid"></div>
+
+      <div class="note-banner" id="paymentRuleNote">
+        <strong>Payment Note:</strong> Cash on Delivery sirf <strong>Karachi</strong> ke andar available hai; Karachi se bahar ke orders ke liye sirf <strong>Online Payment</strong> hai.
+      </div>
+
+      <form id="checkoutForm" style="margin-top: 12px;">
+        <div class="form-row">
+          <div>
+            <label for="custName">Full Name</label>
+            <input id="custName" type="text" placeholder="Recipient full name" required />
+          </div>
+          <div>
+            <label for="custPhone">Phone Number</label>
+            <input id="custPhone" type="tel" placeholder="Contact number for delivery" required />
+          </div>
+          <div>
+            <label for="custEmail">Gmail / Email</label>
+            <input id="custEmail" type="email" placeholder="name@gmail.com" required />
+          </div>
+        </div>
+        <label for="custAddress">Full Delivery Address</label>
+        <textarea id="custAddress" rows="2" placeholder="House/flat no, street, area, city..." required></textarea>
+
+        <label for="paymentMethod">Payment Option</label>
+        <select id="paymentMethod">
+          <option value="Cash on Delivery (Karachi Only)">Cash on Delivery (Karachi Only)</option>
+          <option value="Online Payment">Online Payment</option>
+        </select>
+
+        <div class="summary-box" id="bagSummaryBox">
+          <div>Items Subtotal: <strong>Rs. 0</strong></div>
+          <div>Delivery Fee: <strong>Rs. 0</strong></div>
+          <div>Free Gift Status: <strong>Not yet unlocked (Rs. 5,000+)</strong></div>
+          <div style="margin-top: 6px; font-size: 1.05rem;">Grand Total: <strong>Rs. 0</strong></div>
+        </div>
+
+        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="btn-soft" type="button" id="clearBagBtn">Clear Bag</button>
+          <button class="btn-primary" type="submit">Prepare Order Summary</button>
+        </div>
+      </form>
+      <div id="orderReceiptBox"></div>
+      <p class="status-msg" id="bagMsg"></p>
     </section>
 
-
-    <section class="page-view" id="view-contact">
-      <div class="section-head">
-        <div>
-          <h2>Custom Orders &amp; Inquiries</h2>
-          <p>Send a custom request, ask about bulk/gift orders, or share a note with The Stitch House.</p>
+    <!-- Reviews Section -->
+    <section class="panel active" id="reviewsPanel">
+      <h3>Customer Reviews</h3>
+      <div id="reviewsList"></div>
+      <form id="reviewForm" style="margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px;">
+        <div class="form-row">
+          <div>
+            <label for="revName">Your First Name / Nickname</label>
+            <input id="revName" type="text" placeholder="e.g., Mahnoor" required />
+          </div>
+          <div>
+            <label for="revStars">Rating</label>
+            <select id="revStars">
+              <option value="5">5 Stars &#9733;&#9733;&#9733;&#9733;&#9733;</option>
+              <option value="4">4 Stars &#9733;&#9733;&#9733;&#9733;</option>
+              <option value="3">3 Stars &#9733;&#9733;&#9733;</option>
+            </select>
+          </div>
         </div>
-      </div>
-      <div class="info-grid-3">
-        <div class="info-card" style="grid-column: span 2;">
-          <form id="contactForm" onsubmit="submitContactInquiry(event)" style="display: grid; gap: 14px;">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
-              <div>
-                <label class="field-label" for="inqName">Your Name</label>
-                <input type="text" id="inqName" class="text-input" required placeholder="e.g. Hina Tariq" />
-              </div>
-              <div>
-                <label class="field-label" for="inqContact">Phone or Email</label>
-                <input type="text" id="inqContact" class="text-input" required placeholder="03xx-xxxxxxx or email" />
-              </div>
-            </div>
-            <div>
-              <label class="field-label" for="inqMessage">Order or Custom Idea</label>
-              <textarea id="inqMessage" class="textarea-input" rows="3" required placeholder="Tell us what crochet item, colours, or quantity you have in mind..."></textarea>
-            </div>
-            <div>
-              <button type="submit" class="btn-primary">Send Inquiry</button>
-            </div>
-          </form>
+        <label for="revText">Your Review</label>
+        <textarea id=”revText" rows="2" placeholder="Share what you loved about the craft..." required></textarea>
+        <div style="margin-top: 10px;">
+          <button class="btn-primary" type="submit">Post Review</button>
         </div>
-        <div class="info-card">
-          <h3>Studio Hours</h3>
-          <p style="margin-bottom: 10px;">Each piece is stitched fresh to order in 3 to 7 days depending on detail and size.</p>
-          <p><strong>Currency:</strong> PKR (Rs.)</p>
-          <p><strong>Custom Orders:</strong> Open</p>
-        </div>
-      </div>
+      </form>
+      <p class="status-msg" id="revMsg"></p>
     </section>
   </main>
 
-
-  <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Bag">
-    <div class="drawer-top">
-      <div>
-        <div class="font-serif" style="font-size: 1.65rem;">Your Bag</div>
-        <div style="font-size: 0.78rem; color: var(--muted);" id="bagSubtitle">0 items</div>
+  <!-- Multi-Photo Product Modal -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <span class="cat-tag" id="modalCat">Category</span>
+        <button class="icon-btn" id="closeModalBtn">&times;</button>
       </div>
-      <button class="close-circle" onclick="closeAllDrawers()" aria-label="Close bag">&times;</button>
-    </div>
-
-
-    <div class="bag-items" id="bagItemsContainer"></div>
-
-
-    <div style="border-top: 1px solid var(--border); padding-top: 14px; display: grid; gap: 12px;">
-      <div style="display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: 700;">
-        <span>Subtotal</span>
-        <span id="bagSubtotal">Rs. 0</span>
+      <div class="modal-gallery" id="modalMainImg"></div>
+      <div class="thumb-row" id="modalThumbs"></div>
+      <h3 id="modalTitle" style="margin-top: 6px;"></h3>
+      <p class="price" id="modalPrice" style="margin: 4px 0 8px;"></p>
+      <p id="modalDesc" style="font-size: 0.92rem; color: var(--muted); margin-bottom: 10px;"></p>
+      <label for="modalVariantSelect">Select Type / Option</label>
+      <select id="modalVariantSelect" style="margin-bottom: 14px;"></select>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn-primary" id="modalAddBagBtn">Add to Bag</button>
+        <button class="btn-soft" id="modalEditBtn">Edit This Item</button>
       </div>
-      <button class="btn-primary" onclick="placeDemoOrder()">Confirm Order Request</button>
-    </div>
-  </aside>
-
-
-  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeModal('detailModal')">
-    <div class="modal-card">
-      <button class="close-circle" style="position: sticky; top: 0; float: right;" onclick="closeModal('detailModal')" aria-label="Close">&times;</button>
-      <div class="modal-grid" id="detailModalBody"></div>
     </div>
   </div>
 
-
-  <div class="modal-backdrop" id="editorModal" onclick="if(event.target===this) closeModal('editorModal')">
-    <div class="modal-card">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-        <h3 class="font-serif" style="font-size: 1.8rem;" id="editorModalTitle">Add Crochet Item</h3>
-        <button class="close-circle" onclick="closeModal('editorModal')" aria-label="Close">&times;</button>
-      </div>
-
-
-      <form id="itemEditorForm" onsubmit="saveItemFromEditor(event)" style="display: grid; gap: 14px;">
-        <input type="hidden" id="editItemId" />
-
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;">
-          <div>
-            <label class="field-label" for="editTitle">Item Name</label>
-            <input type="text" id="editTitle" class="text-input" required placeholder="e.g. Tulip Crosia Bouquet" />
-          </div>
-          <div>
-            <label class="field-label" for="editCategory">Category</label>
-            <select id="editCategory" class="select-input">
-              <option value="Bags">Bags</option>
-              <option value="Wearables">Wearables</option>
-              <option value="Bouquets & Plushies">Bouquets &amp; Plushies</option>
-              <option value="Home & Decor">Home &amp; Decor</option>
-              <option value="Accessories">Accessories</option>
-              <option value="Baby & Gifts">Baby &amp; Gifts</option>
-            </select>
-          </div>
-        </div>
-
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
-          <div>
-            <label class="field-label" for="editPrice">Price (PKR)</label>
-            <input type="number" id="editPrice" class="text-input" min="100" step="50" required placeholder="2400" />
-          </div>
-          <div>
-            <label class="field-label" for="editYarn">Yarn Type</label>
-            <input type="text" id="editYarn" class="text-input" required placeholder="Milk Cotton" />
-          </div>
-          <div>
-            <label class="field-label" for="editStock">Availability</label>
-            <select id="editStock" class="select-input">
-              <option value="In Stock">In Stock</option>
-              <option value="Made to Order">Made to Order</option>
-              <option value="Low Stock">Low Stock</option>
-              <option value="Sold Out">Sold Out</option>
-            </select>
-          </div>
-        </div>
-
-
-        <div>
-          <label class="field-label" for="editDescription">Description</label>
-          <textarea id="editDescription" class="textarea-input" rows="2" required placeholder="Describe the stitches, size, or occasion..."></textarea>
-        </div>
-
-
-        <div>
-          <label class="field-label">Colours (Tap to pick or add custom hex)</label>
-          <div class="color-choices" id="editorColorChips"></div>
-          <div style="display: flex; gap: 8px; margin-top: 10px; align-items: center; flex-wrap: wrap;">
-            <input type="text" id="customColorNameInput" class="text-input" style="max-width: 190px;" placeholder="Colour name (e.g. Lilac)" />
-            <input type="color" id="customColorHexInput" value="#C8A2C8" style="width: 44px; height: 38px; border-radius: 8px; border: 1px solid var(--border-strong); background: none;" />
-            <button type="button" class="btn-secondary btn-sm" onclick="addCustomColorToEditor()">+ Add Colour</button>
-          </div>
-        </div>
-
-
-        <div>
-          <label class="field-label" for="editPhotoInput">Photos (Upload from device or keep/remove existing)</label>
-          <input type="file" id="editPhotoInput" accept="image/*" multiple class="text-input" onchange="handleEditorPhotoUpload(event)" />
-          <div class="photo-upload-thumbs" id="editorPhotoThumbs"></div>
-        </div>
-
-
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px solid var(--border);">
-          <button type="button" class="btn-secondary btn-sm" id="deleteItemBtn" style="display: none; color: #8E2922;" onclick="deleteCurrentEditingItem()">Delete Item</button>
-          <div style="display: flex; gap: 8px; margin-left: auto;">
-            <button type="button" class="btn-secondary btn-sm" onclick="closeModal('editorModal')">Cancel</button>
-            <button type="submit" class="btn-primary btn-sm">Save Item</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-
-  <div class="toast" id="toast"></div>
- <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <div class="brand-name">The Stitch House</div>
-        <p style="margin-top: 4px;">Handmade Crosia Studio &bull; Crafted slowly in small batches &amp; custom orders.</p>
-      </div>
-      <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
-        <button class="nav-link" onclick="navigateTo('shop')">All Things</button>
-        <button class="nav-link" onclick="navigateTo('customize')">Custom Studio</button>
-        <button class="nav-link" onclick="navigateTo('contact')">Contact</button>
-      </div>
-    </div>
+  <footer>
+    <strong>Handmade Chaos</strong> &bull; Wildly creative crafts, tiny details, big charm<br />
+    Store updates, prices &amp; orders should always be reviewed with a trusted parent or guardian.
   </footer>
 
-
   <script>
-    const STORAGE_KEYS = {
-      ITEMS: 'stitch_house_items_v3',
-      BAG: 'stitch_house_bag_v3',
-      OWNER: 'stitch_house_owner_mode_v3'
-    };
-
-
     const CATEGORIES = [
-      'All',
-      'Bags',
-      'Wearables',
-      'Bouquets & Plushies',
-      'Home & Decor',
-      'Accessories',
-      'Baby & Gifts'
+      "All Handmade Crafts",
+      "Bundles & Pairs",
+      "Crystal Beadwork",
+      "Pipe Cleaner Crafts",
+      "Crochet Studio",
+      "Charms & Keychains",
+      "Room & Desk Decor",
+      "Gift Bundles"
     ];
 
-
-    const COLOR_PALETTE = [
-      { name: 'Terracotta', hex: '#C4644B' },
-      { name: 'Cream', hex: '#F6EFE6' },
-      { name: 'Blush Rose', hex: '#E3A4A8' },
-      { name: 'Sage Mist', hex: '#889E82' },
-      { name: 'Buttercup', hex: '#ECC369' },
-      { name: 'Sky Cloud', hex: '#9EC1D9' },
-      { name: 'Cocoa', hex: '#5D4037' },
-      { name: 'Lavender', hex: '#B79CED' }
+    const DEFAULT_CRAFTS = [
+      { id: 10, name: "Study Desk Chaos Bundle", category: "Bundles & Pairs", price: 1650, variants: ["Desk Pack", "Exam Prep Pack"], desc: "Pipe cleaner pen topper, beaded bookmark charm, and mini desk bloom.", photos: [] },
+      { id: 11, name: "Match-With-A-Friend Pair", category: "Bundles & Pairs", price: 1350, variants: ["Beaded Bracelets Duo", "Charms & Loops Duo"], desc: "Matching pair made for best friends in coordinated pastel shades.", photos: [] },
+      { id: 12, name: "Pastel & Sparkle Signature Bundle", category: "Bundles & Pairs", price: 1850, variants: ["Signature Set A", "Signature Set B"], desc: "Our signature theme mix of beadwork, crochet, and pipe cleaner blooms.", photos: [] },
+      { id: 13, name: "Festive & Seasonal Mini Bundle", category: "Bundles & Pairs", price: 1550, variants: ["Festive Mini", "Occasion Choice"], desc: "Seasonal occasion mini set styled for celebrations and gifting.", photos: [] },
+      { id: 1, name: "Aurora Crystal Bracelet", category: "Crystal Beadwork", price: 1150, variants: ["Standard Fit", "Pastel Mix", "Gift Ready"], desc: "Sparkling faceted beads strung in a dreamy pastel pattern.", photos: [] },
+      { id: 2, name: "Dewdrop Bead Necklace", category: "Crystal Beadwork", price: 1600, variants: ["Choker Length", "Classic Length"], desc: "Light-catching crystal accents made for everyday creative outfits.", photos: [] },
+      { id: 3, name: "Twisted Tulip Stem", category: "Pipe Cleaner Crafts", price: 650, variants: ["Single Stem", "3-Stem Bunch"], desc: "Fluffy pipe cleaner petals shaped by hand into a bright bloom.", photos: [] },
+      { id: 4, name: "Pastel Butterfly Wire Art", category: "Pipe Cleaner Crafts", price: 850, variants: ["Pink & Mint", "Lilac & Cream"], desc: "Playful twisted pipe cleaner wings with cute antennae.", photos: [] },
+      { id: 5, name: "Berry Granny Tote", category: "Crochet Studio", price: 2750, variants: ["Standard Tote", "Lined Edition"], desc: "Hand-crocheted squares with soft texture and comfy straps.", photos: [] },
+      { id: 6, name: "Mini Plush Buddy", category: "Crochet Studio", price: 1500, variants: ["Keychain Loop", "Desk Buddy"], desc: "Cozy stitched mini companion crafted with neat loops.", photos: [] },
+      { id: 7, name: "Bead & Loop Bag Charm", category: "Charms & Keychains", price: 550, variants: ["Clasp Style", "Strap Loop"], desc: "Fun mix of mini beads and stitched details for bags or zips.", photos: [] },
+      { id: 8, name: "Cozy Desk Bloom Pot", category: "Room & Desk Decor", price: 1450, variants: ["Mini Pot", "Duo Pot"], desc: "Everlasting handmade mini flowers for study desks and shelves.", photos: [] },
+      { id: 9, name: "Chaos Craft Gift Box", category: "Gift Bundles", price: 2300, variants: ["Sweet Chaos Box", "Sparkle Chaos Box"], desc: "Curated mix of handmade charms, blooms, and small treats.", photos: [] }
     ];
 
-
-    function makeCrochetArtSvg(title, bgHex, accentHex, secondHex) {
-      const safeTitle = String(title || 'Crosia').slice(0, 24);
-      const svg = `
-         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480">
-          <defs>
-            <pattern id="stitchGrid" width="28" height="28" patternUnits="userSpaceOnUse">
-              <circle cx="14" cy="14" r="10" fill="none" stroke="${accentHex}" stroke-width="2" opacity="0.25"/>
-              <path d="M6 14 Q14 5 22 14 Q14 23 6 14 Z" fill="none" stroke="${secondHex}" stroke-width="1.6" opacity="0.35"/>
-            </pattern>
-          </defs>
-          <rect width="600" height="480" rx="28" fill="${bgHex}"/>
-          <rect width="600" height="480" rx="28" fill="url(#stitchGrid)"/>
-          <circle cx="300" cy="215" r="108" fill="#FFFDFB" opacity="0.88"/>
-          <circle cx="300" cy="215" r="82" fill="none" stroke="${accentHex}" stroke-width="5" stroke-dasharray="10 8"/>
-          <circle cx="300" cy="215" r="52" fill="${secondHex}" opacity="0.45"/>
-          <circle cx="300" cy="215" r="22" fill="${accentHex}"/>
-          <rect x="95" y="352" width="410" height="72" rx="18" fill="#FFFDFB" opacity="0.92"/>
-          <text x="300" y="384" text-anchor="middle" font-family="Georgia, serif" font-size="25" fill="#2A1C17">${escapeXml(safeTitle)}</text>
-          <text x="300" y="409" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="2" fill="#725D55">THE STITCH HOUSE • HANDMADE CROSIA</text>
-        </svg>
-      `.trim();
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
-
-    function escapeXml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-
-    const DEFAULT_ITEMS = [
-      {
-        id: 'daisy-tote',
-        title: 'Daisy Granny Tote',
-        category: 'Bags',
-        pricePkr: 2850,
-        yarn: 'Combed Cotton',
-        stock: 'In Stock',
-        description: 'Structured handmade granny-square shoulder tote with soft braided handles and roomy everyday space.',
-        colors: [
-          { name: 'Cream', hex: '#F6EFE6' },
-          { name: 'Buttercup', hex: '#ECC369' },
-          { name: 'Terracotta', hex: '#C4644B' }
-        ],
-        photos: [
-          makeCrochetArtSvg('Daisy Granny Tote', '#F7ECE1', '#C4644B', '#ECC369'),
-          makeCrochetArtSvg('Tote Stitch Detail', '#EFE6DC', '#889E82', '#E3A4A8')
-        ]
-      },
-      {
-        id: 'berry-cardigan',
-        title: 'Berry Puff Cardigan',
-        category: 'Wearables',
-        pricePkr: 4600,
-        yarn: 'Milk Cotton',
-        stock: 'Made to Order',
-        description: 'Cozy cropped cardigan with puffed sleeves, ribbed cuffs, and warm wooden or pearl-style buttons.',
-        colors: [
-          { name: 'Blush Rose', hex: '#E3A4A8' },
-          { name: 'Cream', hex: '#F6EFE6' }
-        ],
-        photos: [
-          makeCrochetArtSvg('Berry Puff Cardigan', '#FBECEE', '#C4644B', '#E3A4A8')
-        ]
-   },
-      {
-        id: 'tulip-bouquet',
-        title: 'Everlasting Tulip Bouquet',
-        category: 'Bouquets & Plushies',
-        pricePkr: 2200,
-        yarn: 'Milk Cotton',
-        stock: 'In Stock',
-        description: 'Hand-crocheted tulips and sprigs wrapped neatly as a keepsake gift that never wilts.',
-        colors: [
-          { name: 'Blush Rose', hex: '#E3A4A8' },
-          { name: 'Sage Mist', hex: '#889E82' },
-          { name: 'Buttercup', hex: '#ECC369' }
-        ],
-        photos: [
-          makeCrochetArtSvg('Everlasting Tulip Bouquet', '#EEF4EC', '#6E826A', '#E3A4A8')
-        ]
-      },
-      {
-        id: 'honey-bunny-plush',
-        title: 'Honey Bunny Plushie',
-        category: 'Bouquets & Plushies',
-        pricePkr: 1950,
-        yarn: 'Plush Velvet Cotton',
-        stock: 'Low Stock',
-        description: 'Squishy long-eared bunny crocheted in soft yarn with a sweet little bow or neckerchief.',
-        colors: [
-          { name: 'Cream', hex: '#F6EFE6' },
-          { name: 'Cocoa', hex: '#5D4037' }
-        ],
-        photos: [
-          makeCrochetArtSvg('Honey Bunny Plushie', '#FDF4E3', '#D29B3C', '#E3A4A8')
-        ]
-      },
-      {
-        id: 'petal-coasters',
-        title: 'Petal Coaster Set (4)',
-        category: 'Home & Decor',
-        pricePkr: 1350,
-        yarn: 'Combed Cotton',
-        stock: 'In Stock',
-        description: 'Set of four scalloped flower coasters for tea trays, study desks, and bedside tables.',
-        colors: [
-          { name: 'Terracotta', hex: '#C4644B' },
-          { name: 'Cream', hex: '#F6EFE6' },
-          { name: 'Sage Mist', hex: '#889E82' }
-        ],
-        photos: [
-          makeCrochetArtSvg('Petal Coaster Set', '#F6ECE4', '#C4644B', '#889E82')
-        ]
-      },
-      {
-        id: 'cloud-scrunchie-duo',
-        title: 'Cloud Scrunchie Duo',
-        category: 'Accessories',
-        pricePkr: 750,
-        yarn: 'Milk Cotton',
-        stock: 'In Stock',
-        description: 'Gentle hair scrunchies stitched for zero tugging and easy everyday ponytails or buns.',
-        colors: [
-          { name: 'Sky Cloud', hex: '#9EC1D9' },
-          { name: 'Lavender', hex: '#B79CED' }
-        ],
-        photos: [
-          makeCrochetArtSvg('Cloud Scrunchie Duo', '#EEF5FA', '#5A89AD', '#B79CED')
-        ]
-      },
-      {
-        id: 'strawberry-pouch',
-        title: 'Strawberry Coin Pouch',
-        category: 'Accessories',
-        pricePkr: 1150,
-        yarn: 'Combed Cotton',
-        stock: 'In Stock',
-        description: 'Cute mini pouch for earbuds, coins, lip balm, or keys with a leafy green top detail.',
-        colors: [
-          { name: 'Terracotta', hex: '#C4644B' },
-          { name: 'Sage Mist', hex: '#889E82' }
-        ],
-        photos: [
-          makeCrochetArtSvg('Strawberry Coin Pouch', '#FBECE8', '#C4644B', '#6E826A')
-        ]
-      },
-      {
-        id: 'sunburst-bucket-hat',
-        title: 'Sunburst Bucket Hat',
-        category: 'Wearables',
-        pricePkr: 2100,
-        yarn: 'Combed Cotton',
-        stock: 'Made to Order',
-        description: 'Breathable sun hat with a gently flared brim and crisp crochet texture.',
-        colors: [
-          { name: 'Buttercup', hex: '#ECC369' },
-          { name: 'Cream', hex: '#F6EFE6' }
-        ],
-        photos: [
-          makeCrochetArtSvg('Sunburst Bucket Hat', '#FDF6E4', '#C9943A', '#C4644B')
-        ]
-      },
-      {
-        id: 'baby-booties-set',
-        title: 'Tiny Star Baby Booties',
-        category: 'Baby & Gifts',
-        pricePkr: 1650,
-        yarn: 'Milk Cotton',
-        stock: 'In Stock',
-        description: 'Soft tie-strap baby booties made with gentle yarn for newborn gift boxes.',
-        colors: [
-          { name: 'Sky Cloud', hex: '#9EC1D9' },
-          { name: 'Cream', hex: '#F6EFE6' }
-        ],
-        photos: [
-          makeCrochetArtSvg('Tiny Star Baby Booties', '#EFF5FA', '#6E826A', '#9EC1D9')
-        ]
-      },
-      {
-        id: 'lace-table-runner',
-        title: 'Meadow Lace Runner',
-        category: 'Home & Decor',
-        pricePkr: 3400,
-        yarn: 'Combed Cotton',
-        stock: 'Made to Order',
-        description: 'Delicate open-stitch runner that brings handmade warmth to coffee tables or consoles.',
-        colors: [
-          { name: 'Cream', hex: '#F6EFE6' },
-          { name: 'Sage Mist', hex: '#889E82' }
-        ],
-        photos: [
-          makeCrochetArtSvg('Meadow Lace Runner', '#F2F5F0', '#6E826A', '#D29B3C')
-        ]
-      },
-      {
-        id: 'cherry-bag-charm',
-        title: 'Twin Cherry Keychain',
-        category: 'Accessories',
-        pricePkr: 850,
-        yarn: 'Milk Cotton',
-        stock: 'In Stock',
-        description: 'Playful twin-cherry charm for handbags, pouches, or keys.',
-        colors: [
-          { name: 'Terracotta', hex: '#C4644B' },
-          { name: 'Sage Mist', hex: '#889E82' }
-        ],
-        photos: [
-          makeCrochetArtSvg('Twin Cherry Keychain', '#FCECE9', '#C4644B', '#6E826A')
-        ]
-      },
-      {
-        id: 'gift-hamper-box',
-        title: 'Crosia Gift Box Set',
-        category: 'Baby & Gifts',
-        pricePkr: 3950,
-        yarn: 'Milk Cotton',
-        stock: 'In Stock',
-        description: 'Curated gift set pairing a flower stem, scrunchie, and coaster in a matching palette.',
-        colors: [
-          { name: 'Blush Rose', hex: '#E3A4A8' },
-          { name: 'Cream', hex: '#F6EFE6' },
-          { name: 'Lavender', hex: '#B79CED' }
-        ],
-        photos: [
-          makeCrochetArtSvg('Crosia Gift Box Set', '#F9EFF3', '#C4644B', '#B79CED')
-        ]
-      },
-      {
-        id: 'market-net-bag',
-        title: 'Breezy Market Sling Bag',
-        category: 'Bags',
-        pricePkr: 2350,
-        yarn: 'Combed Cotton',
-        stock: 'In Stock',
-        description: 'Lightweight crossbody bag with open mesh stitches for books, water bottles, or market runs.',
-        colors: [
-          { name: 'Sage Mist', hex: '#889E82' },
-          { name: 'Cream', hex: '#F6EFE6' }
-        ],
-        photos: [
-          makeCrochetArtSvg('Breezy Market Sling Bag', '#EEF4EC', '#6E826A', '#D29B3C')
-        ]
-      },
-      {
-        id: 'ribbed-headband-set',
-        title: 'Warm Earwarmer Headband',
-        category: 'Accessories',
-        pricePkr: 950,
-        yarn: 'Milk Cotton',
-        stock: 'In Stock',
-        description: 'Twisted front crochet earwarmer band that keeps ears cozy without bulky hats.',
-        colors: [
-          { name: 'Terracotta', hex: '#C4644B' },
-          { name: 'Buttercup', hex: '#ECC369' }
-        ],
-        photos: [
-          makeCrochetArtSvg(‘Warm Earwarmer Headband', '#FCF1EC', '#C4644B', '#ECC369')
-        ]
-      },
-      {
-        id: 'sunflower-stem-duo',
-        title: 'Sunny Sunflower Stems (2)',
-        category: 'Bouquets & Plushies',
-        pricePkr: 1450,
-        yarn: 'Milk Cotton',
-        stock: 'In Stock',
-        description: 'Two bright crocheted sunflowers with green leaves for vases, desk pots, or gift wrapping.',
-        colors: [
-          { name: 'Buttercup', hex: '#ECC369' },
-          { name: 'Cocoa', hex: '#5D4037' }
-        ],
-        photos: [
-          makeCrochetArtSvg('Sunny Sunflower Stems', '#FDF6E2', '#D29B3C', '#6E826A')
-        ]
-      },
-      {
-        id: 'cozy-baby-blanket',
-        title: 'Cloud Stitch Baby Blanket',
-        category: 'Baby & Gifts',
-        pricePkr: 4800,
-        yarn: 'Plush Velvet Cotton',
-        stock: 'Made to Order',
-        description: 'Soft heirloom-style baby blanket with delicate border stitches for strollers and cribs.',
-        colors: [
-          { name: 'Sky Cloud', hex: '#9EC1D9' },
-          { name: 'Blush Rose', hex: '#E3A4A8' },
-          { name: 'Cream', hex: '#F6EFE6' }
-        ],
-        photos: [
-          makeCrochetArtSvg('Cloud Stitch Baby Blanket', '#F2F6FA', '#5A89AD', '#E3A4A8')
-        ]
-      }
+    const DEFAULT_ADDONS = [
+      { id: 101, category: "Beadwork", name: "Beaded Bag / Pouch", price: 1400 },
+      { id: 102, category: "Beadwork", name: "Crystal / Beaded Bracelet", price: 950 },
+      { id: 103, category: "Crochet", name: "Crochet Bandana", price: 1100 },
+      { id: 104, category: "Pipe Cleaner", name: "Pipe Cleaner Bouquet", price: 1350 },
+      { id: 105, category: "Charms & Extras", name: "Handmade Charm / Sticker Pack", price: 450 }
     ];
 
-
-    const CUSTOM_STYLES = [
-      { id: 'tote', label: 'Tote Bag', basePkr: 2600 },
-      { id: 'cardigan', label: 'Cardigan / Top', basePkr: 4200 },
-      { id: 'bouquet', label: 'Flower Bouquet', basePkr: 2100 },
-      { id: 'plush', label: 'Cute Plushie', basePkr: 1900 },
-      { id: 'blanket', label: 'Throw / Blanket', basePkr: 5500 },
-      { id: 'accessory', label: 'Bag Charm / Set', basePkr: 1100 }
+    const DEFAULT_REVIEWS = [
+      { name: "Sana", stars: 5, text: "Love how many different handmade styles and bundles are in one creative place!" },
+      { name: "Esha", stars: 5, text: "The study bundle, friend pairs, and custom gift options look super fun." }
     ];
 
+    let crafts = JSON.parse(localStorage.getItem("hc_v4_crafts") || "null") || DEFAULT_CRAFTS;
+    let giftAddons = JSON.parse(localStorage.getItem("hc_v4_addons") || "null") || DEFAULT_ADDONS;
+    let reviews = JSON.parse(localStorage.getItem("hc_v4_reviews") || "null") || DEFAULT_REVIEWS;
+    let bag = [];
+    let activeCategory = "All Handmade Crafts";
+    let modalCraft = null;
+    let customRefPhotoData = null;
 
-    const CUSTOM_SIZES = [
-      { id: 'mini', label: 'Mini / Petite', deltaPkr: 0 },
-      { id: 'standard', label: 'Standard / Medium', deltaPkr: 450 },
-      { id: 'large', label: 'Large / Generous', deltaPkr: 950 }
-    ];
-
-
-    const CUSTOM_YARNS = [
-      { id: 'cotton', label: 'Combed Cotton', deltaPkr: 0, bg: '#F7ECE2', accent: '#C4644B' },
-      { id: 'milk', label: 'Milk Cotton', deltaPkr: 250, bg: '#FBECEF', accent: '#B85D68' },
-      { id: 'plush', label: 'Plush Yarn', deltaPkr: 400, bg: '#FDF4E3', accent: '#C9943A' }
-    ];
-
-
-    const CUSTOM_PATTERNS = [
-      { id: 'granny', label: 'Granny Square' },
-      { id: 'shell', label: 'Scallop Shell' },
-      { id: 'puff', label: 'Puff Stitch' },
-      { id: 'ribbed', label: 'Soft Ribbed' }
-    ];
-
-
-    const REVIEWS_DATA = [
-      { name: 'Maham R.', rating: 5, text: 'The stitches on my tote are so neat and sturdy. Everyone asks where I got it!' },
-      { name: 'Zoya K.', rating: 5, text: 'Ordered a custom pastel tulip bouquet—looked even sweeter in person and arrived carefully packed.' },
-      { name: 'Sana A.', rating: 5, text: 'Softest yarn and super cozy cardigan fit. Loved being able to pick exact colours.' }
-    ];
-
-
-    function cloneDefaults() {
-      return JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+    function saveData() {
+      localStorage.setItem("hc_v4_crafts", JSON.stringify(crafts));
+      localStorage.setItem("hc_v4_addons", JSON.stringify(giftAddons));
+      localStorage.setItem("hc_v4_reviews", JSON.stringify(reviews));
     }
 
-
-    let items = loadItems();
-    let bag = loadBag();
-    let isOwnerMode = localStorage.getItem(STORAGE_KEYS.OWNER) === 'true';
-    let activeCategory = 'All';
-    let activeRoute = 'home';
-
-
-    let customState = {
-      styleId: 'tote',
-      sizeId: 'standard',
-      yarnId: 'cotton',
-      colorIdx: 0,
-      patternId: 'granny',
-      note: ''
-    };
-
-
-    let editorPhotos = [];
-    let editorSelectedColors = [];
-
-
-    function loadItems() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.ITEMS);
-        if (!raw) return cloneDefaults();
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : cloneDefaults();
-      } catch {
-        return cloneDefaults();
-      }
+    function formatPKR(n) {
+      return "Rs. " + Number(n || 0).toLocaleString("en-PK");
     }
 
-
-    function saveItems() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(items));
-      } catch {
-        showToast('Changes active in current session');
-      }
+    function makePlaceholderSVG(label) {
+      const safe = (label || "Handmade Chaos").slice(0, 18);
+      return `
+        <svg width="150" height="100" viewBox="0 0 150 100" aria-hidden="true">
+          <circle cx="48" cy="48" r="22" fill="#f7b8cf" opacity="0.82"/>
+          <circle cx="84" cy="44" r="18" fill="#c7e8d6" opacity="0.85"/>
+          <circle cx="106" cy="56" r="14" fill="#dcd0ff" opacity="0.85"/>
+          <text x="75" y="88" text-anchor="middle" font-size="11" fill="#6f5b64" font-family="sans-serif">${safe}</text>
+        </svg>`;
     }
 
+    // Drawer
+    const drawer = document.getElementById("categoryDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    function openDrawer() { drawer.classList.add("open"); backdrop.classList.add("open"); }
+    function closeDrawer() { drawer.classList.remove("open"); backdrop.classList.remove("open"); }
+    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+    document.getElementById("openDrawerBtn2").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
 
-    function loadBag() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.BAG);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
-    }
+    function renderCategories() {
+      const list = document.getElementById("categoryList");
+      const editSelect = document.getElementById("editCategory");
+      list.innerHTML = "";
+      editSelect.innerHTML = "";
 
-
-    function saveBag() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.BAG, JSON.stringify(bag));
-      } catch {
-        // Ignore storage quota issues
-      }
-      updateBagBadge();
-    }
-
-
-    function formatPkr(amount) {
-      return 'Rs. ' + Number(amount || 0).toLocaleString('en-PK');
-    }
-
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
-    }
-
-
-    function navigateTo(route) {
-      activeRoute = route;
-      document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
-      const target = document.getElementById('view-' + route);
-      if (target) target.classList.add('active');
-
-
-      document.querySelectorAll('.nav-link, .drawer-link-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.route === route);
-      });
-
-
-      if (route === 'shop') renderShopGrid();
-      if (route === 'home') renderHome();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-
-    function toggleStoreMode() {
-      isOwnerMode = !isOwnerMode;
-      try {
-        localStorage.setItem(STORAGE_KEYS.OWNER, String(isOwnerMode));
-      } catch {
-        // Ignore storage issues
-      }
-      applyOwnerModeUI();
-      renderHome();
-      renderShopGrid();
-      showToast(isOwnerMode ? 'Owner Studio Mode enabled' : 'Customer View enabled');
-    }
-
-
-    function applyOwnerModeUI() {
-      const btn = document.getElementById('modeToggleBtn');
-      const label = document.getElementById('modeLabel');
-      const banner = document.getElementById('ownerBanner');
-      const shopAddBtn = document.getElementById('shopAddBtn');
-
-
-      btn.classList.toggle('owner-active', isOwnerMode);
-      label.textContent = isOwnerMode ? 'Owner View' : 'Customer View';
-      banner.style.display = isOwnerMode ? 'block' : 'none';
-      if (shopAddBtn) shopAddBtn.style.display = isOwnerMode ? 'inline-flex' : 'none';
-    }
-
-
-    function resetCatalogToDefault() {
-      items = cloneDefaults();
-      saveItems();
-      renderHome();
-      renderShopGrid();
-      showToast('Default crochet catalog restored');
-    }
-
-
-    function getStockClass(stock) {
-      if (stock === 'Low Stock') return 'stock-low';
-      if (stock === 'Sold Out') return 'stock-out';
-      return 'stock-in';
-    }
-
-
-    function buildProductCard(item) {
-      const card = document.createElement('article');
-      card.className = 'product-card';
-
-
-      const mainPhoto = (item.photos && item.photos[0]) || makeCrochetArtSvg(item.title, '#F6ECE4', '#C4644B', '#E3A4A8');
-      const photoCount = (item.photos && item.photos.length) || 1;
-      const colorList = Array.isArray(item.colors) ? item.colors : [];
-
-
-      const swatchesHtml = colorList.map(c =>
-        `<span class="swatch-dot" title="${escapeXml(c.name)}" style="background:${escapeXml(c.hex)}"></span>`
-      ).join('');
-
-
-      const colorNamesText = colorList.map(c => c.name).join(', ');
-      const disabledBuy = item.stock === 'Sold Out';
-
-
-      const ownerControlsHtml = isOwnerMode ? `
-        <div class="owner-card-panel">
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <strong>Status:</strong>
-            <select class="owner-select" onchange="quickUpdateStock('${item.id}', this.value)">
-              <option value="In Stock" ${item.stock === 'In Stock' ? 'selected' : ''}>In Stock</option>
-              <option value="Made to Order" ${item.stock === 'Made to Order' ? 'selected' : ''}>Made to Order</option>
-              <option value="Low Stock" ${item.stock === 'Low Stock' ? 'selected' : ''}>Low Stock</option>
-              <option value="Sold Out" ${item.stock === 'Sold Out' ? 'selected' : ''}>Sold Out</option>
-            </select>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn-secondary btn-sm" onclick="openItemEditor('${item.id}')">Edit</button>
-            <button type="button" class="btn-secondary btn-sm" style="color:#8E2922;" onclick="deleteItemById('${item.id}')">Delete</button>
-          </div>
-        </div>
-      ` : '';
-
-
-      card.innerHTML = `
-        <div class="product-media" onclick="openItemDetail('${item.id}')">
-          <img src="${mainPhoto}" alt="${escapeXml(item.title)}" />
-          <span class="stock-badge ${getStockClass(item.stock)}">${escapeXml(item.stock)}</span>
-          <span class="photo-count-badge">${photoCount} photo${photoCount > 1 ? 's' : ''}</span>
-        </div>
-        <div class="product-body">
-          <div class="product-meta-top">
-            <span>${escapeXml(item.category)}</span>
-            <span>${escapeXml(item.yarn)}</span>
-          </div>
-          <h3 class="product-title">${escapeXml(item.title)}</h3>
-          <p class="product-desc">${escapeXml(item.description)}</p>
-          <div class="swatch-row">
-            ${swatchesHtml}
-            <span class="swatch-names">${escapeXml(colorNamesText)}</span>
-          </div>
-          <div class="product-footer">
-            <div class="price-tag">
-              ${formatPkr(item.pricePkr)}
-              <small>Handmade in PKR</small>
-            </div>
-            <div class="card-actions">
-              <button type="button" class="btn-secondary btn-sm" onclick="openItemDetail('${item.id}')">Details</button>
-              <button type="button" class="btn-primary btn-sm" ${disabledBuy ? 'disabled style="opacity:0.45;cursor:not-allowed;"' : ''} onclick="quickAddItem('${item.id}')">
-                ${disabledBuy ? 'Sold Out' : 'Add'}
-              </button>
-            </div>
-          </div>
-          ${ownerControlsHtml}
-        </div>
-      `;
-      return card;
-    }
-
-
-    function quickAddItem(id) {
-      const item = items.find(i => i.id === id);
-      if (!item || item.stock === 'Sold Out') return;
-      const defaultColor = (item.colors && item.colors[0]) ? item.colors[0].name : 'Classic';
-      addToBag({
-        key: item.id + '::' + defaultColor,
-        title: item.title,
-        meta: `${item.category} • ${defaultColor}`,
-        unitPricePkr: item.pricePkr,
-        qty: 1
-      });
-    }
-
-
-    function renderHome() {
-      document.getElementById('statItemCount').textContent = String(items.length);
-
-
-      const featured = items[0] || DEFAULT_ITEMS[0];
-      const heroImg = document.getElementById('heroFeaturedImg');
-      const heroTitle = document.getElementById('heroFeaturedTitle');
-      const heroPrice = document.getElementById('heroFeaturedPrice');
-      const heroBtn = document.getElementById('heroFeaturedBtn');
-
-
-      heroImg.src = (featured.photos && featured.photos[0]) || makeCrochetArtSvg(featured.title, '#F7ECE1', '#C4644B', '#ECC369');
-      heroTitle.textContent = featured.title;
-      heroPrice.textContent = formatPkr(featured.pricePkr);
-      heroBtn.onclick = () => openItemDetail(featured.id);
-
-
-      const storyImg = document.getElementById('storyImg');
-      storyImg.src = makeCrochetArtSvg('Stitch House Studio', '#F5ECE4', '#C4644B', '#889E82');
-
-
-      const featuredGrid = document.getElementById('featuredGrid');
-      featuredGrid.innerHTML = '';
-      items.slice(0, 6).forEach(item => featuredGrid.appendChild(buildProductCard(item)));
-    }
-
-
-    function renderCategoryChips() {
-      const chipWrap = document.getElementById('categoryChips');
-      const drawerCats = document.getElementById('drawerCategoryLinks');
-      chipWrap.innerHTML = '';
-      drawerCats.innerHTML = '';
-
-
-      CATEGORIES.forEach(cat => {
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'chip' + (activeCategory === cat ? ' active' : '');
-        chip.textContent = cat;
-        chip.onclick = () => {
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
           activeCategory = cat;
-          renderCategoryChips();
-          renderShopGrid();
-        };
-        chipWrap.appendChild(chip);
-
-
-        if (cat !== 'All') {
-          const dBtn = document.createElement('button');
-          dBtn.type = 'button';
-          dBtn.className = 'drawer-link-btn';
-          dBtn.innerHTML = `<span>${escapeXml(cat)}</span><span>&rarr;</span>`;
-          dBtn.onclick = () => {
-            activeCategory = cat;
-            renderCategoryChips();
-            navigateTo('shop');
-            closeAllDrawers();
-          };
-          drawerCats.appendChild(dBtn);
-        }
-      });
-    }
-
-
-    function renderShopGrid() {
-      const grid = document.getElementById('shopGrid');
-      const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
-      grid.innerHTML = '';
-
-
-      const filtered = items.filter(item => {
-        const matchCat = activeCategory === 'All' || item.category === activeCategory;
-        const matchText = !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q) ||
-          item.yarn.toLowerCase().includes(q) ||
-          item.description.toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
-
-
-      if (!filtered.length) {
-        grid.innerHTML = `<p style="color: var(--muted); grid-column: 1 / -1;">No crochet pieces match that filter yet.</p>`;
-        return;
-      }
-      filtered.forEach(item => grid.appendChild(buildProductCard(item)));
-    }
-
-
-    function quickUpdateStock(id, newStock) {
-      const target = items.find(i => i.id === id);
-      if (!target) return;
-      target.stock = newStock;
-      saveItems();
-      renderHome();
-      renderShopGrid();
-      showToast(`Updated "${target.title}" to ${newStock}`);
-    }
-
-
-    function deleteItemById(id) {
-      items = items.filter(i => i.id !== id);
-      saveItems();
-      renderHome();
-      renderShopGrid();
-      showToast('Item removed');
-    }
-
-
-    function openItemDetail(id) {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-
-
-      const photos = (item.photos && item.photos.length)
-        ? item.photos
-        : [makeCrochetArtSvg(item.title, '#F6ECE4', '#C4644B', '#E3A4A8')];
-
-
-      const colorList = Array.isArray(item.colors) ? item.colors : [];
-      let selectedColor = colorList[0] ? colorList[0].name : 'Default';
-
-
-      const thumbsHtml = photos.map((src, idx) =>
-        `<button type="button" class="thumb-btn ${idx === 0 ? 'active' : ''}" onclick="switchDetailPhoto(this, ${idx})"><img src="${src}" alt="Photo ${idx + 1}" /></button>`
-      ).join('');
-
-
-      const colorButtonsHtml = colorList.map((c, idx) => `
-        <button type="button" class="color-chip ${idx === 0 ? 'selected' : ''}" onclick="pickDetailColor(this, '${escapeXml(c.name)}')">
-          <span class="dot" style="background:${escapeXml(c.hex)}"></span>
-          <span>${escapeXml(c.name)}</span>
-        </button>
-      `).join('');
-
-
-      const body = document.getElementById('detailModalBody');
-      body.innerHTML = `
-        <div>
-          <div class="gallery-main">
-            <img id="detailMainImg" src="${photos[0]}" alt="${escapeXml(item.title)}" />
-          </div>
-          <div class="thumb-strip">${thumbsHtml}</div>
-        </div>
-        <div style="display: grid; gap: 12px; align-content: start;">
-          <div class="product-meta-top">
-            <span>${escapeXml(item.category)}</span>
-            <span>${escapeXml(item.stock)}</span>
-          </div>
-          <h3 class="font-serif" style="font-size: 2.1rem;">${escapeXml(item.title)}</h3>
-          <div style="font-size: 1.3rem; font-weight: 700;">${formatPkr(item.pricePkr)}</div>
-          <p style="font-size: 0.92rem; color: var(--muted);">${escapeXml(item.description)}</p>
-          <p style="font-size: 0.84rem;"><strong>Yarn:</strong> ${escapeXml(item.yarn)}</p>
-          ${colorList.length ? `
-            <div>
-              <label class="field-label">Select Colour</label>
-              <div class="color-choices" id="detailColorChoices">${colorButtonsHtml}</div>
-            </div>
-          ` : ''}
-          <div style="display: flex; gap: 10px; flex-wrap: wrap; padding-top: 8px;">
-            <button type="button" class="btn-primary" ${item.stock === 'Sold Out' ? 'disabled' : ''} id="detailAddBtn">Add to Bag</button>
-            ${isOwnerMode ? `<button type="button" class="btn-secondary" onclick="closeModal('detailModal'); openItemEditor('${item.id}')">Edit Piece</button>` : ''}
-          </div>
-        </div>
-      `;
-
-
-      window.switchDetailPhoto = function(btnEl, idx) {
-        document.getElementById('detailMainImg').src = photos[idx] || photos[0];
-        body.querySelectorAll('.thumb-btn').forEach(b => b.classList.remove('active'));
-        btnEl.classList.add('active');
-      };
-
-
-      window.pickDetailColor = function(btnEl, cName) {
-        selectedColor = cName;
-        body.querySelectorAll('.color-chip').forEach(b => b.classList.remove('selected'));
-        btnEl.classList.add('selected');
-      };
-
-
-      document.getElementById('detailAddBtn').onclick = () => {
-        addToBag({
-          key: item.id + '::' + selectedColor,
-          title: item.title,
-          meta: `${item.category} • ${selectedColor}`,
-          unitPricePkr: item.pricePkr,
-          qty: 1
+          document.getElementById("activeCategoryTitle").textContent = cat;
+          renderCategories();
+          renderCrafts();
+          closeDrawer();
+          document.getElementById("shopSection").scrollIntoView({ behavior: "smooth" });
         });
-        closeModal('detailModal');
-      };
+        list.appendChild(btn);
 
-
-      openModal('detailModal');
-    }
-
-
-    function openItemEditor(id) {
-      const existing = id ? items.find(i => i.id === id) : null;
-      document.getElementById('editorModalTitle').textContent = existing ? 'Edit Crochet Item' : 'Add New Crochet Item';
-      document.getElementById('editItemId').value = existing ? existing.id : '';
-      document.getElementById('editTitle').value = existing ? existing.title : '';
-      document.getElementById('editCategory').value = existing ? existing.category : 'Bags';
-      document.getElementById('editPrice').value = existing ? existing.pricePkr : 2200;
-      document.getElementById('editYarn').value = existing ? existing.yarn : 'Milk Cotton';
-      document.getElementById('editStock').value = existing ? existing.stock : 'In Stock';
-      document.getElementById('editDescription').value = existing ? existing.description : '';
-      document.getElementById('editPhotoInput').value = '';
-      document.getElementById('deleteItemBtn').style.display = existing ? 'inline-flex' : 'none';
-
-
-      editorPhotos = existing && Array.isArray(existing.photos) && existing.photos.length
-        ? [...existing.photos]
-        : [makeCrochetArtSvg('New Crosia Piece', '#F6ECE4', '#C4644B', '#E3A4A8')];
-
-
-      editorSelectedColors = existing && Array.isArray(existing.colors) && existing.colors.length
-        ? existing.colors.map(c => ({ ...c }))
-        : [{ ...COLOR_PALETTE[0] }, { ...COLOR_PALETTE[1] }];
-
-
-      renderEditorColorChips();
-      renderEditorPhotoThumbs();
-      openModal('editorModal');
-    }
-
-
-    function renderEditorColorChips() {
-      const wrap = document.getElementById('editorColorChips');
-      wrap.innerHTML = '';
-
-
-      const combined = [...COLOR_PALETTE];
-      editorSelectedColors.forEach(c => {
-        if (!combined.some(p => p.name.toLowerCase() === c.name.toLowerCase())) {
-          combined.push(c);
+        if (cat !== "All Handmade Crafts") {
+          const opt = document.createElement("option");
+          opt.value = cat;
+          opt.textContent = cat;
+          editSelect.appendChild(opt);
         }
       });
-
-
-      combined.forEach(c => {
-        const isSel = editorSelectedColors.some(s => s.name.toLowerCase() === c.name.toLowerCase());
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'color-chip' + (isSel ? ' selected' : '');
-        btn.innerHTML = `<span class="dot" style="background:${escapeXml(c.hex)}"></span><span>${escapeXml(c.name)}</span>`;
-        btn.onclick = () => {
-          const idx = editorSelectedColors.findIndex(s => s.name.toLowerCase() === c.name.toLowerCase());
-          if (idx >= 0) {
-            if (editorSelectedColors.length > 1) editorSelectedColors.splice(idx, 1);
-          } else {
-            editorSelectedColors.push({ name: c.name, hex: c.hex });
-          }
-          renderEditorColorChips();
-        };
-        wrap.appendChild(btn);
-      });
     }
 
+    function renderCrafts() {
+      const grid = document.getElementById("productGrid");
+      const filtered = activeCategory === "All Handmade Crafts"
+        ? crafts
+        : crafts.filter((p) => p.category === activeCategory);
 
-    function addCustomColorToEditor() {
-      const nameEl = document.getElementById('customColorNameInput');
-      const hexEl = document.getElementById('customColorHexInput');
-      const cName = nameEl.value.trim();
-      if (!cName) {
-        showToast('Please enter a colour name first');
+      grid.innerHTML = "";
+      if (filtered.length === 0) {
+        grid.innerHTML = "<p style='color: var(--muted);'>No crafts in this category yet. Add one in Edit Studio!</p>";
         return;
       }
-      const hex = hexEl.value || '#C4644B';
-      const existingIdx = editorSelectedColors.findIndex(s => s.name.toLowerCase() === cName.toLowerCase());
-      if (existingIdx >= 0) {
-        editorSelectedColors[existingIdx].hex = hex;
+
+      filtered.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const hasPhoto = Array.isArray(p.photos) && p.photos.length > 0;
+        const imgContent = hasPhoto
+          ? `<img src="${p.photos[0]}" alt="${p.name}" />`
+          : makePlaceholderSVG(p.name);
+        const badge = hasPhoto && p.photos.length > 1
+          ? `<span class="photo-badge">${p.photos.length} photos</span>`
+          : "";
+
+        const variants = (p.variants && p.variants.length > 0) ? p.variants : ["Standard"];
+        const variantOptions = variants.map((v) => `<option value="${v}">${v}</option>`).join("");
+
+        card.innerHTML = `
+          <div class="card-img">${imgContent}${badge}</div>
+          <div class="card-body">
+            <span class="cat-tag">${p.category}</span>
+            <div class="card-title">${p.name}</div>
+            <div class="card-desc">${p.desc}</div>
+            <select class="variant-select" aria-label="Select option for ${p.name}">${variantOptions}</select>
+            <div class="price">${formatPKR(p.price)}</div>
+            <div class="card-actions">
+              <button class="btn-soft view-btn">View Craft</button>
+              <button class="btn-primary add-btn">Add to Bag</button>
+            </div>
+          </div>`;
+
+        const selectEl = card.querySelector(".variant-select");
+        card.querySelector(".view-btn").addEventListener("click", () => openModal(p, selectEl.value));
+        card.querySelector(".add-btn").addEventListener("click", () => {
+          bag.push({ name: `${p.name} [${selectEl.value}]`, price: Number(p.price) || 0, refPhoto: null });
+          updateBag();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    // Modal
+    const modal = document.getElementById("productModal");
+    function openModal(p, selectedVariant) {
+      modalCraft = p;
+      document.getElementById("modalCat").textContent = p.category;
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalPrice").textContent = formatPKR(p.price);
+      document.getElementById("modalDesc").textContent = p.desc;
+
+      const vSelect = document.getElementById("modalVariantSelect");
+      const variants = (p.variants && p.variants.length > 0) ? p.variants : ["Standard"];
+      vSelect.innerHTML = variants.map((v) => `<option value="${v}">${v}</option>`).join("");
+      if (selectedVariant && variants.includes(selectedVariant)) vSelect.value = selectedVariant;
+
+      const mainImg = document.getElementById("modalMainImg");
+      const thumbs = document.getElementById("modalThumbs");
+      thumbs.innerHTML = "";
+
+      if (Array.isArray(p.photos) && p.photos.length > 0) {
+        mainImg.innerHTML = `<img src="${p.photos[0]}" alt="${p.name}" />`;
+        p.photos.forEach((src, i) => {
+          const t = document.createElement("div");
+          t.className = "thumb" + (i === 0 ? " active" : "");
+          t.innerHTML = `<img src="${src}" alt="Photo ${i + 1}" />`;
+          t.addEventListener("click", () => {
+            mainImg.innerHTML = `<img src="${src}" alt="${p.name}" />`;
+            thumbs.querySelectorAll(".thumb").forEach((el) => el.classList.remove("active"));
+            t.classList.add("active");
+          });
+          thumbs.appendChild(t);
+        });
       } else {
-        editorSelectedColors.push({ name: cName, hex });
+        mainImg.innerHTML = makePlaceholderSVG(p.name);
       }
-      nameEl.value = '';
-      renderEditorColorChips();
-      showToast(`Added colour "${cName}"`);
+
+      modal.classList.add("open");
     }
 
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
-    function handleEditorPhotoUpload(ev) {
-      const files = Array.from(ev.target.files || []);
-      if (!files.length) return;
+    document.getElementById("modalAddBagBtn").addEventListener("click", () => {
+      if (modalCraft) {
+        const chosenVariant = document.getElementById("modalVariantSelect").value;
+        bag.push({ name: `${modalCraft.name} [${chosenVariant}]`, price: Number(modalCraft.price) || 0, refPhoto: null });
+        updateBag();
+        modal.classList.remove("open");
+      }
+    });
 
+    document.getElementById("modalEditBtn").addEventListener("click", () => {
+      if (modalCraft) {
+        loadIntoEditForm(modalCraft);
+        modal.classList.remove("open");
+        document.getElementById("editPanel").classList.add("active");
+        document.getElementById("editPanel").scrollIntoView({ behavior: "smooth" });
+      }
+    });
 
-      files.forEach(file => {
+    // Reference Photo upload & clear
+    const refInput = document.getElementById("customRefPhoto");
+    const refPreviewBox = document.getElementById("customRefPreview");
+    const refPreviewImg = document.getElementById("customRefImg");
+    const refPreviewName = document.getElementById("customRefName");
+
+    function clearReferencePhoto() {
+      customRefPhotoData = null;
+      refInput.value = "";
+      refPreviewImg.src = "";
+      refPreviewName.textContent = "Reference photo ready";
+      refPreviewBox.classList.remove("show");
+    }
+
+    refInput.addEventListener("change", () => {
+      const file = refInput.files && refInput.files[0];
+      if (!file) {
+        clearReferencePhoto();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        customRefPhotoData = { src: reader.result, name: file.name };
+        refPreviewImg.src = reader.result;
+        refPreviewName.textContent = "Attached: " + file.name;
+        refPreviewBox.classList.add("show");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("clearRefPhotoBtn").addEventListener("click", clearReferencePhoto);
+
+    // Custom Gift Box Items Across Categories
+    function renderGiftAddons() {
+      const box = document.getElementById("giftAddonsList");
+      const manageBox = document.getElementById("manageAddonsList");
+      box.innerHTML = "";
+      manageBox.innerHTML = "";
+
+      giftAddons.forEach((item) => {
+        const catLabel = item.category || "Handmade";
+        const lbl = document.createElement("label");
+        lbl.className = "check-row";
+        lbl.innerHTML = `
+          <span class="check-left">
+            <input type="checkbox" class="addon-check" data-name="${item.name}" data-cat="${catLabel}" data-price="${item.price}" />
+            <span><strong>[${catLabel}]</strong> ${item.name}</span>
+          </span>
+          <strong>+${formatPKR(item.price)}</strong>`;
+        lbl.querySelector("input").addEventListener("change", updateCustomEstimate);
+        box.appendChild(lbl);
+
+        const row = document.createElement("div");
+        row.className = "bag-row";
+        row.innerHTML = `<span><strong>[${catLabel}] ${item.name}</strong> — ${formatPKR(item.price)}</span><button type="button" class="btn-danger">Remove</button>`;
+        row.querySelector("button").addEventListener("click", () => {
+          giftAddons = giftAddons.filter((x) => x.id !== item.id);
+          saveData();
+          renderGiftAddons();
+          updateCustomEstimate();
+        });
+        manageBox.appendChild(row);
+      });
+    }
+
+    function updateCustomEstimate() {
+      const boxFee = Number((document.getElementById("giftBoxSize").value || "Small Gift Box|400").split("|")[1]) || 400;
+      const wrapFee = Number((document.getElementById("customWrapOption").value || "normal|0").split("|")[1]) || 0;
+      let addonsSum = 0;
+      document.querySelectorAll(".addon-check:checked").forEach((chk) => {
+        addonsSum += Number(chk.dataset.price) || 0;
+      });
+      document.getElementById("customLivePrice").textContent = "Estimated Custom Gift Box Total: " + formatPKR(boxFee + wrapFee + addonsSum);
+    }
+
+    document.getElementById("giftBoxSize").addEventListener("change", updateCustomEstimate);
+    document.getElementById("customWrapOption").addEventListener("change", updateCustomEstimate);
+
+    document.getElementById("addonForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const category = document.getElementById("addonCategory").value;
+      const name = document.getElementById("addonName").value.trim();
+      const price = Number(document.getElementById("addonPrice").value) || 0;
+      if (!name) return;
+      giftAddons.push({ id: Date.now(), category, name, price });
+      saveData();
+      renderGiftAddons();
+      updateCustomEstimate();
+      e.target.reset();
+    });
+
+    document.getElementById("customForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const [boxSizeName, boxPriceStr] = document.getElementById("giftBoxSize").value.split("|");
+      const boxFee = Number(boxPriceStr) || 400;
+      const recipient = document.getElementById("giftRecipient").value;
+      const occasion = document.getElementById("giftOccasion").value;
+      const type = document.getElementById("customType").value;
+      const colors = document.getElementById("customColors").value.trim();
+      const [wrapMode, wrapPriceStr] = document.getElementById("customWrapOption").value.split("|");
+      const wrapFee = Number(wrapPriceStr) || 0;
+      const note = document.getElementById("customNote").value.trim();
+      const notes = document.getElementById("customNotes").value.trim();
+
+      const selectedAddons = [];
+      let addonsFee = 0;
+      document.querySelectorAll(".addon-check:checked").forEach((chk) => {
+        selectedAddons.push(`${chk.dataset.name} (${chk.dataset.cat})`);
+        addonsFee += Number(chk.dataset.price) || 0;
+      });
+
+      const total = boxFee + wrapFee + addonsFee;
+      const attachedRef = customRefPhotoData ? { ...customRefPhotoData } : null;
+      const details = [
+        boxSizeName,
+        recipient,
+        "For: " + occasion,
+        colors,
+        selectedAddons.length ? "Inside Box: " + selectedAddons.join(", ") : "Box Only",
+        wrapMode === "wrap" ? "Gift Wrapped" : "Normal Delivery",
+        attachedRef ? "Ref Photo: " + attachedRef.name : "",
+        note ? 'Note: "' + note + '"' : "",
+        notes
+      ].filter(Boolean).join(" | ");
+
+      bag.push({ name: `${type} (${details})`, price: total, refPhoto: attachedRef });
+      updateBag();
+      document.getElementById("customMsg").textContent = "Custom gift box added to bag!";
+      document.getElementById("bagPanel").classList.add("active");
+      document.getElementById("bagPanel").scrollIntoView({ behavior: "smooth" });
+      e.target.reset();
+      clearReferencePhoto();
+      updateCustomEstimate();
+    });
+
+    // Edit Studio Logic
+    function loadIntoEditForm(p) {
+      document.getElementById("editId").value = p.id;
+      document.getElementById("editName").value = p.name;
+      document.getElementById("editCategory").value = p.category;
+      document.getElementById("editPrice").value = p.price;
+      document.getElementById("editVariants").value = (p.variants || []).join(", ");
+      document.getElementById("editDesc").value = p.desc;
+      document.getElementById("editPhotoUrls").value = (p.photos || []).filter((x) => !x.startsWith("data:")).join(", ");
+      document.getElementById("saveProductBtn").textContent = "Update Item";
+    }
+
+    function clearEditForm() {
+      document.getElementById("editForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("saveProductBtn").textContent = "Save Item";
+    }
+
+    document.getElementById("cancelEditBtn").addEventListener("click", clearEditForm);
+
+    function renderManageList() {
+      const box = document.getElementById("manageList");
+      box.innerHTML = "";
+      crafts.forEach((p) => {
+        const row = document.createElement("div");
+        row.className = "bag-row";
+        row.innerHTML = `
+          <span><strong>${p.name}</strong> &bull; ${formatPKR(p.price)}</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-soft">Edit</button>
+            <button type="button" class="btn-danger">Delete</button>
+          </div>`;
+        row.querySelector(".btn-soft").addEventListener("click", () => loadIntoEditForm(p));
+        row.querySelector(".btn-danger").addEventListener("click", () => {
+          crafts = crafts.filter((x) => x.id !== p.id);
+          saveData();
+          renderCrafts();
+          renderManageList();
+        });
+        box.appendChild(row);
+      });
+    }
+
+    function readFilesAsDataURLs(fileList) {
+      const files = Array.from(fileList || []);
+      return Promise.all(files.map((file) => new Promise((resolve) => {
         const reader = new FileReader();
-        reader.onload = () => {
-          if (typeof reader.result === 'string') {
-            editorPhotos.push(reader.result);
-            renderEditorPhotoThumbs();
-          }
-        };
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => resolve(null);
         reader.readAsDataURL(file);
-      });
+      }))).then((arr) => arr.filter(Boolean));
     }
 
-
-    function renderEditorPhotoThumbs() {
-      const wrap = document.getElementById('editorPhotoThumbs');
-      wrap.innerHTML = '';
-      editorPhotos.forEach((src, idx) => {
-        const box = document.createElement('div');
-        box.className = 'upload-thumb-item';
-        box.innerHTML = `
-          <img src="${src}" alt="Upload ${idx + 1}" />
-          ${editorPhotos.length > 1 ? `<button type="button" class="remove-photo-btn" onclick="removeEditorPhoto(${idx})" aria-label="Remove photo">&times;</button>` : ''}
-        `;
-        wrap.appendChild(box);
-      });
-    }
-
-
-    function removeEditorPhoto(idx) {
-      if (editorPhotos.length <= 1) return;
-      editorPhotos.splice(idx, 1);
-      renderEditorPhotoThumbs();
-    }
-
-
-    function saveItemFromEditor(ev) {
-      ev.preventDefault();
-      const idVal = document.getElementById('editItemId').value.trim();
-      const title = document.getElementById('editTitle').value.trim();
-      const category = document.getElementById('editCategory').value;
-      const pricePkr = Math.max(50, Number(document.getElementById('editPrice').value) || 1000);
-      const yarn = document.getElementById('editYarn').value.trim() || 'Combed Cotton';
-      const stock = document.getElementById('editStock').value;
-      const description = document.getElementById('editDescription').value.trim();
-
-
-      const finalCoolors = editorSelectedColors.length ? editorSelectedColors : [{ name: 'Cream', hex: '#F6EFE6' }];
-      const finalPhotos = editorPhotos.length ? editorPhotos : [makeCrochetArtSvg(title, '#F6ECE4', '#C4644B', finalColors[0].hex)];
-
+    document.getElementById("editForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const idVal = document.getElementById("editId").value;
+      const name = document.getElementById("editName").value.trim();
+      const category = document.getElementById("editCategory").value;
+      const price = Number(document.getElementById("editPrice").value) || 0;
+      const variants = document.getElementById("editVariants").value
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const desc = document.getElementById("editDesc").value.trim();
+      const urls = document.getElementById("editPhotoUrls").value
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const uploaded = await readFilesAsDataURLs(document.getElementById("editPhotoFiles").files);
+      const allPhotos = urls.concat(uploaded);
+      const finalVariants = variants.length > 0 ? variants : ["Standard"];
 
       if (idVal) {
-        const target = items.find(i => i.id === idVal);
-        if (target) {
-          target.title = title;
-          target.category = category;
-          target.pricePkr = pricePkr;
-          target.yarn = yarn;
-          target.stock = stock;
-          target.description = description;
-          target.colors = finalColors;
-          target.photos = finalPhotos;
+        const idx = crafts.findIndex((x) => String(x.id) === String(idVal));
+        if (idx !== -1) {
+          const existingPhotos = allPhotos.length > 0 ? allPhotos : (crafts[idx].photos || []);
+          crafts[idx] = { ...crafts[idx], name, category, price, variants: finalVariants, desc, photos: existingPhotos };
         }
-        showToast(`Updated "${title}"`);
+        document.getElementById("editMsg").textContent = "Item updated!";
       } else {
-        const newId = 'piece-' + Date.now();
-        items.unshift({
-          id: newId,
-          title,
-          category,
-          pricePkr,
-          yarn,
-          stock,
-          description,
-          colors: finalColors,
-          photos: finalPhotos
+        crafts.unshift({ id: Date.now(), name, category, price, variants: finalVariants, desc, photos: allPhotos });
+        document.getElementById("editMsg").textContent = "New craft/bundle added!";
+      }
+
+      saveData();
+      renderCrafts();
+      renderManageList();
+      clearEditForm();
+    });
+
+    // City / Payment rule sync
+    const cityZoneEl = document.getElementById("cityZone");
+    const paymentMethodEl = document.getElementById("paymentMethod");
+    const paymentNoteEl = document.getElementById("paymentRuleNote");
+
+    function syncCityPaymentRule() {
+      if (cityZoneEl.value === "outside") {
+        paymentMethodEl.value = "Online Payment";
+        Array.from(paymentMethodEl.options).forEach((opt) => {
+          opt.disabled = opt.value.includes("Cash on Delivery");
         });
-        showToast(`Added "${title}" to The Stitch House`);
-      }
-
-
-      saveItems();
-      closeModal('editorModal');
-      renderHome();
-      renderShopGrid();
-    }
-
-
-    function deleteCurrentEditingItem() {
-      const idVal = document.getElementById('editItemId').value;
-      if (!idVal) return;
-      deleteItemById(idVal);
-      closeModal('editorModal');
-    }
-
-
-    function initCustomStudio() {
-      const styleGrid = document.getElementById('customStyleGrid');
-      const sizeGrid = document.getElementById('customSizeGrid');
-      const yarnGrid = document.getElementById('customYarnGrid');
-      const colorGrid = document.getElementById('customColorGrid');
-      const patternGrid = document.getElementById('customPatternGrid');
-
-
-      styleGrid.innerHTML = CUSTOM_STYLES.map(s => `
-        <button type="button" class="option-tile ${customState.styleId === s.id ? 'selected' : ''}" onclick="selectCustomOpt('styleId','${s.id}')">
-          <strong>${s.label}</strong>
-          <span>From ${formatPkr(s.basePkr)}</span>
-        </button>
-      `).join('');
-
-
-      sizeGrid.innerHTML = CUSTOM_SIZES.map(sz => `
-        <button type="button" class="option-tile ${customState.sizeId === sz.id ? 'selected' : ''}" onclick="selectCustomOpt('sizeId','${sz.id}')">
-          <strong>${sz.label}</strong>
-          <span>${sz.deltaPkr ? '+' + formatPkr(sz.deltaPkr) : 'Included'}</span>
-        </button>
-      `).join('');
-
-
-      yarnGrid.innerHTML = CUSTOM_YARNS.map(y => `
-        <button type="button" class="option-tile ${customState.yarnId === y.id ? 'selected' : ''}" onclick="selectCustomOpt('yarnId','${y.id}')">
-          <strong>${y.label}</strong>
-          <span>${y.deltaPkr ? '+' + formatPkr(y.deltaPkr) : 'Included'}</span>
-        </button>
-      `).join('');
-
-
-      colorGrid.innerHTML = COLOR_PALETTE.map((c, idx) => `
-        <button type="button" class="color-chip ${customState.colorIdx === idx ? 'selected' : ''}" onclick="selectCustomOpt('colorIdx',${idx})">
-          <span class="dot" style="background:${c.hex}"></span>
-          <span>${c.name}</span>
-        </button>
-      `).join('');
-
-
-      patternGrid.innerHTML = CUSTOM_PATTERNS.map(p => `
-        <button type="button" class="option-tile ${customState.patternId === p.id ? 'selected' : ''}" onclick="selectCustomOpt('patternId','${p.id}')">
-          <strong>${p.label}</strong>
-          <span>Hand-stitched</span>
-        </button>
-      `).join('');
-
-
-      updateCustomPreview();
-    }
-
-
-    function selectCustomOpt(key, val) {
-      customState[key] = val;
-      initCustomStudio();
-    }
-
-
-    function getCustomTotal() {
-      const st = CUSTOM_STYLES.find(x => x.id === customState.styleId) || CUSTOM_STYLES[0];
-      const sz = CUSTOM_SIZES.find(x => x.id === customState.sizeId) || CUSTOM_SIZES[0];
-      const yn = CUSTOM_YARNS.find(x => x.id === customState.yarnId) || CUSTOM_YARNS[0];
-      return st.basePkr + sz.deltaPkr + yn.deltaPkr;
-    }
-
-
-    function updateCustomPreview() {
-      const st = CUSTOM_STYLES.find(x => x.id === customState.styleId) || CUSTOM_STYLES[0];
-      const sz = CUSTOM_SIZES.find(x => x.id === customState.sizeId) || CUSTOM_SIZES[0];
-      const yn = CUSTOM_YARNS.find(x => x.id === customState.yarnId) || CUSTOM_YARNS[0];
-      const pt = CUSTOM_PATTERNS.find(x => x.id === customState.patternId) || CUSTOM_PATTERNS[0];
-      const col = COLOR_PALETTE[customState.colorIdx] || COLOR_PALETTE[0];
-      const note = document.getElementById('customNoteInput')?.value.trim() || '';
-
-
-      const canvas = document.getElementById('wovenCanvas');
-      canvas.style.background = `linear-gradient(145deg, ${yn.bg}, ${col.hex}33)`;
-
-
-      document.getElementById('previewPatternBadge').textContent = pt.label;
-      document.getElementById('previewYarnLabel').textContent = yn.label;
-      document.getElementById('previewTitle').textContent = `Custom ${st.label}`;
-      document.getElementById('previewDetails').textContent = `${sz.label} • ${col.name} • ${pt.label}`;
-      document.getElementById('previewNoteDisplay').textContent = note ? `“${note}”` : '“Hand-stitched just for you.”';
-      document.getElementById('customTotalPkr').textContent = formatPkr(getCustomTotal());
-    }
-
-
-    function addCustomPieceToBag() {
-      const st = CUSTOM_STYLES.find(x => x.id === customState.styleId) || CUSTOM_STYLES[0];
-      const sz = CUSTOM_SIZES.find(x => x.id === customState.sizeId) || CUSTOM_SIZES[0];
-      const yn = CUSTOM_YARNS.find(x => x.id === customState.yarnId) || CUSTOM_YARNS[0];
-      const pt = CUSTOM_PATTERNS.find(x => x.id === customState.patternId) || CUSTOM_PATTERNS[0];
-      const col = COLOR_PALETTE[customState.colorIdx] || COLOR_PALETTE[0];
-      const note = document.getElementById('customNoteInput').value.trim();
-      const total = getCustomTotal();
-
-
-      addToBag({
-        key: `custom-${st.id}-${sz.id}-${yn.id}-${col.name}-${pt.id}-${note}`,
-        title: `Custom ${st.label}`,
-        meta: `${sz.label} • ${yn.label} • ${col.name} • ${pt.label}${note ? ' • "' + note + '"' : ''}`,
-        unitPricePkr: total,
-        qty: 1
-      });
-      openBag();
-    }
-
-
-    function addToBag(entry) {
-      const existing = bag.find(b => b.key === entry.key);
-      if (existing) {
-        existing.qty += entry.qty || 1;
+        paymentNoteEl.innerHTML = "<strong>Outside Karachi Rule:</strong> Cash on Delivery sirf Karachi ke andar hai; Karachi se bahar ke orders ke liye sirf <strong>Online Payment</strong> select hai.";
       } else {
-        bag.push({ ...entry, qty: entry.qty || 1 });
+        Array.from(paymentMethodEl.options).forEach((opt) => { opt.disabled = false; });
+        paymentNoteEl.innerHTML = "<strong>Karachi Rule:</strong> Karachi mein <strong>Cash on Delivery</strong> aur <strong>Online Payment</strong> donon available hain.";
       }
-      saveBag();
-      renderBagDrawer();
-      showToast(`Added "${entry.title}" to bag`);
     }
 
+    cityZoneEl.addEventListener("change", syncCityPaymentRule);
+    document.getElementById("deliverySpeed").addEventListener("change", updateBag);
 
-    function changeBagQty(idx, delta) {
-      if (!bag[idx]) return;
-      bag[idx].qty += delta;
-      if (bag[idx].qty <= 0) bag.splice(idx, 1);
-      saveBag();
-      renderBagDrawer();
-    }
-
-
-    function updateBagBadge() {
-      const count = bag.reduce((sum, item) => sum + (item.qty || 1), 0);
-      document.getElementById('bagCount').textContent = String(count);
-      document.getElementById('bagSubtitle').textContent = `${count} item${count === 1 ? '' : 's'}`;
-    }
-
-
-    function renderBagDrawer() {
-      updateBagBadge();
-      const container = document.getElementById('bagItemsContainer');
-      const subtotalEl = document.getElementById('bagSubtotal');
-
-
-      if (!bag.length) {
-        container.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem;">Your bag is empty. Add a piece or design a custom item.</p>`;
-        subtotalEl.textContent = formatPkr(0);
-        return;
-      }
-
+    // Bag & Deals Logic
+    function updateBag() {
+      document.getElementById("bagCount").textContent = bag.length;
+      document.getElementById("bagMsg").textContent = "";
+      const list = document.getElementById("bagItems");
 
       let subtotal = 0;
-      container.innerHTML = bag.map((item, idx) => {
-        const lineTotal = item.unitPricePkr * item.qty;
-        subtotal += lineTotal;
-        return `
-          <div class="bag-item">
-            <div class="bag-item-top">
-              <div>
-                <strong style="font-size: 0.92rem;">${escapeXml(item.title)}</strong>
-                <div style="font-size: 0.76rem; color: var(--muted);">${escapeXml(item.meta)}</div>
-              </div>
-              <strong style="font-size: 0.9rem;">${formatPkr(lineTotal)}</strong>
+      if (bag.length === 0) {
+        list.innerHTML = "<p style='color: var(--muted);'>Your bag is empty.</p>";
+      } else {
+        list.innerHTML = "";
+        bag.forEach((item, i) => {
+          subtotal += Number(item.price || 0);
+          const row = document.createElement("div");
+          row.className = "bag-row";
+          const thumbHtml = item.refPhoto && item.refPhoto.src
+            ? `<img class="bag-thumb" src="${item.refPhoto.src}" alt="Reference photo" />`
+            : "";
+          row.innerHTML = `
+            <div style="display:flex; align-items:center; gap:10px;">
+              ${thumbHtml}
+              <span>${item.name} — <strong>${formatPKR(item.price)}</strong></span>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
-              <span style="font-size: 0.76rem; color: var(--muted);">${formatPkr(item.unitPricePkr)} each</span>
-              <div class="qty-stepper">
-                <button type="button" onclick="changeBagQty(${idx}, -1)">-</button>
-                <span>${item.qty}</span>
-                <button type="button" onclick="changeBagQty(${idx}, 1)">+</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+            <button type="button" class="btn-danger">Remove</button>`;
+          row.querySelector("button").addEventListener("click", () => {
+            bag.splice(i, 1);
+            updateBag();
+          });
+          list.appendChild(row);
+        });
+      }
 
+      // Deals tracker
+      const pct = Math.min(100, Math.round((subtotal / 5000) * 100));
+      document.getElementById("dealProgressFill").style.width = pct + "%";
 
-      subtotalEl.textContent = formatPkr(subtotal);
+      const freeDelivery = subtotal >= 3000;
+      const freeGift = subtotal >= 5000;
+
+      if (freeGift) {
+        document.getElementById("dealStatusText").textContent = "Unlocked: Free Standard Delivery + Free Handmade Gift!";
+      } else if (freeDelivery) {
+        document.getElementById("dealStatusText").textContent = `Free Delivery unlocked! Add ${formatPKR(5000 - subtotal)} more for a Free Gift.`;
+      } else {
+        document.getElementById("dealStatusText").textContent = `Add ${formatPKR(3000 - subtotal)} more for Free Standard Delivery.`;
+      }
+
+      const [speedKey, speedDays, speedFeeStr] = document.getElementById("deliverySpeed").value.split("|");
+      const baseSpeedFee = Number(speedFeeStr) || 250;
+      const deliveryFee = (subtotal === 0) ? 0 : (speedKey === "standard" && freeDelivery ? 0 : baseSpeedFee);
+      const grandTotal = subtotal + deliveryFee;
+
+      document.getElementById("bagSummaryBox").innerHTML = `
+        <div>Items Subtotal: <strong>${formatPKR(subtotal)}</strong></div>
+        <div>Delivery (${speedDays}): <strong>${deliveryFee === 0 && subtotal > 0 ? "FREE" : formatPKR(deliveryFee)}</strong></div>
+        <div>Free Gift Status: <strong>${freeGift ? "Included (Rs. 5,000+ Deal)" : "Not unlocked yet (Rs. 5,000+)"}</strong></div>
+        <div style="margin-top: 6px; font-size: 1.05rem;">Grand Total: <strong>${formatPKR(grandTotal)}</strong></div>`;
     }
 
+    document.getElementById("clearBagBtn").addEventListener("click", () => {
+      bag = [];
+      document.getElementById("orderReceiptBox").innerHTML = "";
+      updateBag();
+    });
 
-    function openBag() {
-      renderBagDrawer();
-      closeAllDrawers();
-      document.getElementById('scrim').classList.add('open');
-      document.getElementById('bagDrawer').classList.add('open');
-    }
-
-
-    function openMenu() {
-      closeAllDrawers();
-      document.getElementById('scrim').classList.add('open');
-      document.getElementById('drawerNav').classList.add('open');
-    }
-
-
-    function closeAllDrawers() {
-      document.getElementById('scrim').classList.remove('open');
-      document.getElementById('drawerNav').classList.remove('open');
-      document.getElementById('bagDrawer').classList.remove('open');
-    }
-
-
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-
-    function placeDemoOrder() {
-      if (!bag.length) {
-        showToast('Your bag is empty');
+    document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (bag.length === 0) {
+        document.getElementById("bagMsg").textContent = "Please add at least one item to your bag first.";
         return;
       }
-      const total = bag.reduce((s, x) => s + x.unitPricePkr * x.qty, 0);
-      showToast(`Order summary ready (${formatPkr(total)}). Share details via Contact!`);
-    }
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const email = document.getElementById("custEmail").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const zone = cityZoneEl.value === "karachi" ? "Karachi" : "Outside Karachi";
+      const pay = paymentMethodEl.value;
 
+      const refThumbsHtml = bag
+        .filter((item) => item.refPhoto && item.refPhoto.src)
+        .map((item) => `
+          <div style="display:flex; align-items:center; gap:8px; margin-top:6px;">
+            <img class="bag-thumb" src="${item.refPhoto.src}" alt="Reference photo" />
+            <span style="font-size:0.84rem;"><strong>Reference Photo:</strong> ${item.refPhoto.name}</span>
+          </div>`)
+        .join("");
 
+      document.getElementById("orderReceiptBox").innerHTML = `
+        <div class="summary-box">
+          <strong>Order Summary Preview</strong>
+          <div style="margin-top:4px; font-size:0.86rem;">Customer: <strong>${name}</strong> &bull; ${phone} &bull; ${email}</div>
+          <div style="font-size:0.86rem;">Area &amp; Payment: <strong>${zone}</strong> | <strong>${pay}</strong></div>
+          <div style="font-size:0.86rem;">Address: ${address}</div>
+          ${refThumbsHtml}
+        </div>`;
+
+      document.getElementById("bagMsg").textContent =
+        "Order summary prepared. Please review with a trusted parent or guardian before confirming.";
+    });
+
+    // Reviews
     function renderReviews() {
-      const grid = document.getElementById('reviewsGrid');
-      grid.innerHTML = REVIEWS_DATA.map(r => `
-        <article class="review-card">
-          <div class="stars">${'★'.repeat(r.rating)}</div>
-          <p style="font-size: 0.9rem; color: var(--muted);">“${escapeXml(r.text)}”</p>
-          <strong style="font-size: 0.86rem;">— ${escapeXml(r.name)}</strong>
-        </article>
-      `).join('');
+      const box = document.getElementById("reviewsList");
+      box.innerHTML = "";
+      reviews.forEach((r) => {
+        const div = document.createElement("div");
+        div.className = "review-card";
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${r.name}</strong>
+            <span class="stars">${"&#9733;".repeat(Number(r.stars || 5))}</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--muted); margin-top: 4px;">${r.text}</p>`;
+        box.appendChild(div);
+      });
     }
 
+    document.getElementById("reviewForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      reviews.unshift({
+        name: document.getElementById("revName").value.trim(),
+        stars: Number(document.getElementById("revStars").value) || 5,
+        text: document.getElementById("revText").value.trim()
+      });
+      saveData();
+      renderReviews();
+      document.getElementById("revMsg").textContent = "Thank you for your review!";
+      e.target.reset();
+    });
 
-    function submitContactInquiry(ev) {
-      ev.preventDefault();
-      const name = document.getElementById('inqName').value.trim();
-      ev.target.reset();
-      showToast(`Thank you, ${name}! Your note has been recorded.`);
-    }
+    // Navigation toggles
+    document.getElementById("shopNowBtn").addEventListener("click", () => {
+      document.getElementById("shopSection").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("openCustomBtn").addEventListener("click", () => {
+      const p = document.getElementById("customPanel");
+      p.classList.add("active");
+      p.scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("openReviewsBtn").addEventListener("click", () => {
+      document.getElementById("reviewsPanel").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("toggleEditBtn").addEventListener("click", () => {
+      const p = document.getElementById("editPanel");
+      p.classList.toggle("active");
+      if (p.classList.contains("active")) p.scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("toggleBagBtn").addEventListener("click", () => {
+      const p = document.getElementById("bagPanel");
+      p.classList.toggle("active");
+      if (p.classList.contains("active")) p.scrollIntoView({ behavior: "smooth" });
+    });
 
-
-    document.getElementById('openMenuBtn').addEventListener('click', openMenu);
-
-
-    applyOwnerModeUI();
-    renderCategoryChips();
-    renderHome();
-    renderShopGrid();
-    initCustomStudio();
+    // Init
+    renderCategories();
+    renderCrafts();
+    renderGiftAddons();
+    updateCustomEstimate();
+    renderManageList();
+    syncCityPaymentRule();
     renderReviews();
-    renderBagDrawer();
+    updateBag();
   </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
