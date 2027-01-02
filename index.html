@@ -1135,7 +1135,9 @@
       const wrapFee = Number(wrapPriceStr) || 0;
       const note = document.getElementById("customNote").value.trim();
       const notes = document.getElementById("customNotes").value.trim();
-
+      const mobileModel = (document.getElementById("customMobileModel")?.value || "").trim()
+      const sizeSelect = (document.getElementById("customSizeSelect")?.value || "").trim()
+      
       const selectedAddons = [];
       let addonsFee = 0;
       document.querySelectorAll(".addon-check:checked").forEach((chk) => {
