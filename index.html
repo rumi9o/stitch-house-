@@ -887,12 +887,12 @@
     // Drawer
     const drawer = document.getElementById("categoryDrawer");
     const backdrop = document.getElementById("drawerBackdrop");
-    function openDrawer() { drawer.classList.add("open"); backdrop.classList.add("open"); }
+    function openDrawer() { drawer?.classList.add("open"); backdrop?.classList.add("open"); }
     function closeDrawer() { drawer?.classList.remove("open"); backdrop?.classList.remove("open"); }
     document.getElementById("openDrawerBtn")?.addEventListener("click", openDrawer);
     document.getElementById("openDrawerBtn2")?.addEventListener("click", openDrawer);
-    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-    backdrop.addEventListener("click", closeDrawer);
+    document.getElementById("closeDrawerBtn")?.addEventListener("click", closeDrawer);
+    backdrop?.addEventListener("click", closeDrawer);
 
     function renderCategories() {
       const list = document.getElementById("categoryList");
